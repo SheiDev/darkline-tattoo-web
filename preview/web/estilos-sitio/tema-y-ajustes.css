@@ -1,0 +1,365 @@
+html.claro body {
+  background: #e7e2d6;
+  color: #141414;
+}
+html.claro #top {
+  background: rgba(255, 252, 246, 0.94);
+  border-bottom: 3px solid #ffd60a;
+  box-shadow: 0 16px 36px rgba(62, 42, 12, 0.14);
+}
+html.claro #top img { filter: invert(1); }
+html.claro .saludo,
+html.claro .perfil-btn.tool-icon.is-in,
+html.claro .perfil-btn.tool-icon.is-in:hover { color: #161616; }
+html.claro .perfil-menu { background: #fff; border-color: #d8d8d6; }
+html.claro .perfil-menu button,
+html.claro .perfil-menu a { color: #161616; }
+html.claro .perfil-menu button:hover,
+html.claro .perfil-menu a:hover { background: #f4f4f2; color: #111; }
+html.claro nav a { color: #3a3a3a; }
+html.claro nav a:hover,
+html.claro .bio a:hover,
+html.claro .acciones-sec a:hover,
+html.claro .socials button:hover,
+html.claro .socials a:hover,
+html.claro .contacto-tel:hover { color: #c48a00; }
+html.claro .info-item { background: #fff; border-color: #e4d3a1; }
+html.claro .info-item summary { color: #c48a00; }
+html.claro .info-cuerpo p { color: #3a3a3a; }
+.ficha-pasos {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 0;
+  color: #a9a9a9;
+  font-size: 13px;
+}
+.ficha-pasos-acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+.ficha-pasos-acciones .btn { width: auto; min-width: 112px; }
+.ficha-paso[hidden] { display: none !important; }
+.ficha-solo-escritorio { display: none; }
+@media (min-width: 721px) {
+  .ficha-pasos { display: none; }
+  .ficha-paso[hidden] { display: contents !important; }
+  .ficha-solo-movil { display: none !important; }
+  .ficha-solo-escritorio { display: block; width: 100%; }
+}
+html.claro .acciones-sec a { color: #3a3a3a; }
+html.claro .hero .bajada,
+html.claro .hero .acciones-sec a { color: #a9a9a9; }
+html.claro .hero .acciones-sec a:hover { color: #ffd60a; }
+html.claro .bajada,
+html.claro .sec-head p,
+html.claro .bio p + p,
+html.claro .card p,
+html.claro .room p,
+html.claro .video p,
+html.claro .artist p,
+html.claro .hint,
+html.claro .nota,
+html.claro .cta p,
+html.claro .file,
+html.claro label,
+html.claro .sent,
+html.claro .sent strong,
+html.claro footer { color: #3a3a3a; }
+html.claro .sent strong { color: #161616; }
+html.claro .btn.sec,
+html.claro .tool,
+html.claro .menu,
+html.claro .x,
+html.claro .chip,
+html.claro .pager button { color: #161616; border-color: #c8c8c6; }
+html.claro .pager button { background: #fff; }
+html.claro .btn.sec:hover { border-color: #111; color: #111; }
+html.claro .pager button:hover:not(:disabled) { border-color: #111; color: #111; }
+html.claro .chip[aria-pressed="true"] { background: #ffd60a; color: #111; border-color: #ffd60a; }
+html.claro .horario-editor input[type="time"] { color-scheme: light; }
+html.claro .panel,
+html.claro .bio,
+html.claro .cta,
+html.claro .sheet article,
+html.claro .card,
+html.claro .room,
+html.claro .video,
+html.claro .artist,
+html.claro .quote,
+html.claro .room-mas,
+html.claro .mini span,
+html.claro .mini .mini-mas,
+html.claro .mini .mini-ver { background: #fff; border-color: #e4d3a1; }
+html.claro .card { background: transparent; }
+html.claro .panel,
+html.claro .bio,
+html.claro .cta,
+html.claro .sheet article,
+html.claro .artist,
+html.claro .quote,
+html.claro .viaje,
+html.claro .ficha-cita {
+  background: #fffdf8;
+  border-color: #e7d7a6;
+  border-top: 3px solid #e6b000;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 16px 28px rgba(62, 42, 12, 0.1), 0 32px 54px rgba(62, 42, 12, 0.12);
+}
+html.claro .card,
+html.claro .room,
+html.claro .video {
+  box-shadow: 0 16px 28px rgba(62, 42, 12, 0.14), 0 2px 0 rgba(230, 176, 0, 0.55);
+}
+html.claro .day {
+  background: #f6efe2;
+  border-color: #e4d3a8;
+  box-shadow: 0 6px 14px rgba(62, 42, 12, 0.08);
+}
+html.claro .perfil-menu,
+html.claro .filtro-lista,
+html.claro .confirma article {
+  box-shadow: 0 18px 40px rgba(74, 52, 16, 0.16);
+}
+html.claro .card > div:not(.art),
+html.claro .room > div:not(.shot),
+html.claro .video .shot > .video-pie {
+  background: rgba(247, 246, 242, 0.55);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+html.claro .video .shot > .video-pie {
+  background: rgba(247, 246, 242, 0.96);
+  border-top: 1px solid rgba(112, 80, 0, 0.28);
+  color: #5c4100;
+  font-weight: 600;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html.claro .card > div:not(.art),
+html.claro .room > div:not(.shot) {
+  background: rgba(247, 246, 242, 0.96);
+  border-top: 1px solid rgba(112, 80, 0, 0.28);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html.claro .card > div:not(.art) h3,
+html.claro .room > div:not(.shot) h3 { color: #5c4100; font-weight: 600; }
+html.claro a.stage { background: #121212; border-color: #2c2c2c; }
+html.claro .stage-invite { color: #ffd60a; }
+html.claro .ba { background: #f4f3ef; }
+html.claro .hero h1 { color: #fff; }
+html.claro .hero h1 .h1-b { color: #e6b000; }
+html.claro .card .art { color: #161616; background: #f7f6f2; }
+html.claro .room .shot { background: #f7f6f2; }
+html.claro .room .shot:empty,
+html.claro .video .shot {
+  color: #6a6a6a;
+  background:
+    linear-gradient(#d5d3cd, #d5d3cd) center / 1px 100% no-repeat,
+    linear-gradient(#d5d3cd, #d5d3cd) center / 100% 1px no-repeat,
+    #f7f6f2;
+}
+html.claro .video .shot.has-thumb,
+html.claro .video .shot.is-playing { background: #121212; }
+html.claro .video .shot.is-externo,
+html.claro .video .shot .video-externo { background: #f4f3ef; }
+html.claro .video .shot .video-host { color: #161616; }
+html.claro .video .shot .video-tap .play,
+html.claro .video .shot .video-externo .play { filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.85)); }
+html.claro .mini span,
+html.claro .mini .mini-ver { color: #3a3a3a; }
+html.claro .mini .mini-mas,
+html.claro .room-mas,
+html.claro .lapiz,
+html.claro .play,
+html.claro .stars { color: #e6b000; }
+html.claro .lapiz:hover,
+html.claro .esquina-x:hover { color: #111; }
+html.claro .esquina-x,
+html.claro .card .lapiz-trabajo,
+html.claro .room .lapiz-estudio,
+html.claro .artist > .lapiz-bloque,
+html.claro .viaje .lapiz-viaje { background: #fff; color: #161616; border: 1px solid #b9b7b2; }
+html.claro .quote p,
+html.claro .bio p,
+html.claro h1,
+html.claro h2,
+html.claro h3 { color: #111; }
+html.claro .kicker,
+html.claro .idx,
+html.claro .card h3,
+html.claro .room h3,
+html.claro .video h3,
+html.claro .artist h3,
+html.claro .quote h3,
+html.claro .viaje h3,
+html.claro .sec-head .kicker,
+html.claro .bio span,
+html.claro .bio a,
+html.claro .ver-trabajos,
+html.claro .artist .artist-bio-toggle,
+html.claro .card .autor button { color: #c48a00; }
+html.claro .kicker,
+html.claro .sec-head .kicker { color: #8a5a00; }
+html.claro .room-mas,
+html.claro .artist .artista-agregar {
+  background: transparent;
+  border: 0;
+  color: #c48a00;
+}
+html.claro .room-mas:hover,
+html.claro .artist .artista-agregar:hover { color: #111; }
+html.claro .artist .mini-pista .mini-celda {
+  background: #fff;
+  border-color: #e4d3a1;
+}
+html.claro .artist .mini-pista .mini-ver,
+html.claro .artist .mini-pista .mini-celda > span {
+  background: transparent;
+  border: 0;
+  color: #3a3a3a;
+}
+html.claro .artist .mini-pista .mini-celda:hover { border-color: #c48a00; }
+html.claro input,
+html.claro textarea,
+html.claro select { background: #fff; border-color: #d0d0ce; color: #161616; color-scheme: light; }
+html.claro .aviso p { background: #fff; border-color: #1c7a3a; color: #1c7a3a; }
+html.claro .clave-reglas li { color: #c03636; }
+html.claro .clave-reglas li.is-ok { color: #1c7a3a; }
+html.claro .ficha-cita { background: #fff; border-color: #b9b7b2; }
+html.claro .volver-cita { color: #3a3a3a; }
+html.claro .volver-cita:hover { color: #111; }
+html.claro .ficha-cita legend,
+html.claro .ficha-cita .ayuda,
+html.claro .cita-condiciones p { color: #3a3a3a; }
+html.claro .cita-condiciones h2 { color: #161616; }
+html.claro .ficha-cita .opciones label { color: #161616; border-color: #d0d0ce; }
+html.claro .ficha-cita .opciones label:has(input:checked) { border-color: #e6b000; color: #8a6400; }
+html.claro .hora-tentativa .hora-sep { color: #3a3a3a; }
+html.claro .hora-periodo button { background: #fff; border-color: #d0d0ce; color: #161616; }
+html.claro .hora-periodo button:hover,
+html.claro .hora-periodo button[aria-pressed="true"] { border-color: #e6b000; color: #8a6400; }
+html.claro .texto-btn { color: #3a3a3a; }
+html.claro .texto-btn:hover { color: #111; }
+html.claro .ojo { color: #3a3a3a; }
+html.claro .ojo:hover { color: #111; }
+html.claro .dock,
+html.claro header.is-open nav,
+html.claro header.is-open .barra-tools,
+html.claro header.is-tools .barra-tools { background: transparent; border-color: #d8d8d6; }
+html.claro .day { color: #3a3a3a; }
+html.claro .day b { color: #161616; }
+html.claro .day.open { background: #fff; border-color: #e6b000; }
+html.claro .day.open b { color: #8a5a00; }
+html.claro .socials button,
+html.claro .lugar-linea,
+html.claro .contacto-tel,
+html.claro .socials li,
+html.claro .socials a { color: #3a3a3a; border-color: #b9b7b2; }
+html.claro .socials a:hover { border-color: #e6b000; color: #c48a00; }
+.viaje h3.lugar-nombre,
+.card h3.nombre-pieza { color: #ffd60a; }
+html.claro .viaje h3.lugar-nombre,
+html.claro .card h3.nombre-pieza { color: #c48a00; }
+@keyframes sube {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes barra {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes flota {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+html.anima body::before { transform-origin: left center; animation: barra .9s ease both; }
+html.anima .hero-grid > * { animation: sube .8s ease both; }
+html.anima .hero-grid > :last-child { animation-delay: .14s; }
+html.anima .frame svg { animation: flota 8s ease-in-out 1s infinite; }
+html.anima .revelar { opacity: 0; transform: translateY(16px); }
+html.anima .revelar.entro {
+  opacity: 1;
+  transform: none;
+  transition: opacity .7s ease, transform .7s ease, border-color .2s ease, color .2s ease, background-color .2s ease;
+}
+html.anima a,
+html.anima button { transition: color .2s ease, border-color .2s ease, background-color .2s ease; }
+html.anima .card .art img,
+html.anima .room .shot img { transition: transform .55s ease; }
+html.anima .card:hover .art img,
+html.anima .room:hover .shot img { transform: scale(1.045); }
+html.anima .card:hover,
+html.anima .room:hover,
+html.anima .artist:hover,
+html.anima .quote:hover,
+html.anima .viaje:hover { border-color: #ffd60a; }
+html.claro.anima .card:hover,
+html.claro.anima .room:hover,
+html.claro.anima .artist:hover,
+html.claro.anima .quote:hover,
+html.claro.anima .viaje:hover {
+  border-color: #e6b000;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 22px 40px rgba(62, 42, 12, 0.2);
+}
+html.anima .sheet.is-open article { animation: sube .32s ease; }
+@media (prefers-reduced-motion: reduce) {
+  html.anima .revelar,
+  html.anima .revelar.entro,
+  html.anima .hero-grid > *,
+  html.anima .frame svg,
+  html.anima body::before,
+  html.anima .sheet.is-open article {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+  header#top nav,
+  header#top .barra-tools,
+  header#top .wrap {
+    transition: none !important;
+  }
+  .artist .artist-bio,
+  .artist .artist-bio.is-open,
+  .artist .artist-bio-toggle svg {
+    transition: none !important;
+    animation: none !important;
+  }
+  .card > div:not(.art),
+  .galeria-pista.va { transition: none; }
+  .btn,
+  .btn:hover,
+  .btn:active,
+  .btn.sec:hover,
+  nav a,
+  nav a:hover,
+  nav a:active,
+  .acciones-sec a,
+  .acciones-sec a:hover,
+  .acciones-sec a:active,
+  .week .week-cita:hover {
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .artist {
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+    column-gap: 12px;
+    padding: 14px;
+  }
+  .artist > .retrato, .artist > .retrato.vacio {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 9 / 16;
+  }
+  .artist > .ver-trabajos { width: 100%; max-width: none; }
+  .artist:has(.lapiz:not([hidden])) > .artist-copy {
+    padding-right: 0;
+    padding-top: 24px;
+  }
+  .artist .idx { white-space: normal; overflow-wrap: anywhere; }
+  .artist .artist-bio { overflow-wrap: anywhere; }
+}
