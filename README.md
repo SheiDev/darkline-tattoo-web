@@ -2,6 +2,8 @@
 
 Sitio y panel del estudio Darkline (Bogotá): galería, citas, artistas y pagos con Wompi.
 
+Consulta el [diagrama de arquitectura y despliegue](docs/arquitectura.md).
+
 ## Requisitos
 
 - Node.js 20+ (versión probada en esta revisión: 24.16.0)
