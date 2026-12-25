@@ -1,0 +1,95 @@
+/* Equal public video cards (React client). Loaded after preview/web/style.css. */
+#videos .videos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 14px;
+}
+
+#videos .video {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+#videos .video > .shot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  flex: 0 0 auto;
+  overflow: hidden;
+  padding: 0;
+}
+
+#videos .video > .video-copy {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 4.5rem;
+  padding: 14px 14px 16px;
+}
+
+#videos .video > .video-copy h3,
+#videos .video > .video-copy p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+#videos .video > .video-copy h3 {
+  -webkit-line-clamp: 2;
+}
+
+#videos .video > .video-copy p {
+  -webkit-line-clamp: 2;
+}
+
+#videos .video .video-tap,
+#videos .video .video-externo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#videos .video .video-tap img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  #videos .videos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Light mode: same drop shadow and text as Estudio (.room) cards. */
+html.claro #videos .video {
+  box-shadow: 0 16px 28px rgba(62, 42, 12, 0.14), 0 2px 0 rgba(230, 176, 0, 0.55);
+}
+
+html.claro #videos .video > .video-copy h3 {
+  color: #c48a00;
+}
+
+html.claro #videos .video > .video-copy p {
+  color: #3a3a3a;
+}

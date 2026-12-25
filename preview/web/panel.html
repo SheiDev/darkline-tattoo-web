@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script>
+        try { if (localStorage.getItem("darkline-tema") === "claro") document.documentElement.classList.add("claro"); } catch (e) {}
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Editar página · Darkline Ink Gallery</title>
+    <link rel="stylesheet" href="style.css?v=45">
+    <link rel="stylesheet" href="panel.css?v=11">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="pagina-cita">
+    <header id="top">
+        <div class="wrap">
+            <a href="index.html"><img src="../logo.png" alt="Darkline Ink Gallery"></a>
+            <div class="barra-tools" id="tools">
+                <button class="tool tool-icon" id="idioma" type="button" aria-label="Cambiar a inglés">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"></circle><ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="1.5"></ellipse><path d="M3 12h18" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>
+                </button>
+                <button class="tool tool-icon" id="tema" type="button" aria-pressed="false" aria-label="Versión clara">
+                    <svg class="ico-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+                    <svg class="ico-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.5a7.5 7.5 0 1 0 5 12.5A6 6 0 0 1 15.5 3.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="wrap">
+            <a class="volver-cita" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 7l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span data-i18n="volver">Volver atrás</span></a>
+            <article class="ficha-cita cita-lista panel-ancho">
+                <h1 data-i18n="titulo">Editar página</h1>
+                <p class="nota" id="estado"></p>
+                <div id="editor" hidden>
+                    <div class="pestanas" role="tablist">
+                        <button type="button" role="tab" data-pestana="pagina" aria-selected="true" data-i18n="pestanaPagina">Página</button>
+                        <button type="button" role="tab" data-pestana="tatuadores" aria-selected="false" data-i18n="pestanaTatuadores">Artistas</button>
+                        <button type="button" role="tab" data-pestana="horario" aria-selected="false" data-i18n="pestanaHorario">Horario</button>
+                        <button type="button" role="tab" data-pestana="medios" aria-selected="false" data-i18n="pestanaMedios">Fotos</button>
+                        <button type="button" role="tab" data-pestana="videos" aria-selected="false" data-i18n="pestanaVideos">Videos</button>
+                        <button type="button" role="tab" data-pestana="viajes" aria-selected="false" data-i18n="pestanaViajes">Viajes</button>
+                        <button type="button" role="tab" data-pestana="pagos" aria-selected="false" data-i18n="pestanaPagos">Pagos</button>
+                    </div>
+                    <section class="panel-bloque" data-panel="pagina">
+                        <header class="secciones-cabeza">
+                            <h2>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path><rect x="7" y="5" width="10" height="4" rx="0.5" fill="none" stroke="currentColor" stroke-width="1.5"></rect><rect x="7" y="10" width="10" height="4" rx="0.5" fill="none" stroke="currentColor" stroke-width="1.5"></rect><rect x="7" y="15" width="10" height="4" rx="0.5" fill="none" stroke="currentColor" stroke-width="1.5"></rect></svg>
+                                <span data-i18n="seccionesTitulo">Secciones de tu página</span>
+                            </h2>
+                            <p class="nota" data-i18n="seccionesSub">Ordénalas, elige cuáles se muestran y edita su contenido</p>
+                        </header>
+                        <div id="lista-apartados" class="lista-secciones"></div>
+                        <form id="form-seccion" hidden>
+                            <div class="form-seccion-tabs" role="tablist" aria-label="Idioma">
+                                <button type="button" role="tab" data-seccion-lang="es" aria-selected="true">ES</button>
+                                <button type="button" role="tab" data-seccion-lang="en" aria-selected="false">EN</button>
+                            </div>
+                            <div class="form-seccion-idioma" data-seccion-panel="es">
+                                <input name="titulo_es" maxlength="80" placeholder="Título" data-i18n-ph="tituloBloque">
+                                <textarea name="texto_es" maxlength="2000" placeholder="Texto" data-i18n-ph="textoBloque"></textarea>
+                            </div>
+                            <div class="form-seccion-idioma" data-seccion-panel="en" hidden>
+                                <input name="titulo_en" maxlength="80" placeholder="Title">
+                                <textarea name="texto_en" maxlength="2000" placeholder="Text"></textarea>
+                            </div>
+                            <div class="zona-carga" id="zona-carga-seccion">
+                                <p class="nota" data-i18n="imagenesApartado">Arrastra imágenes aquí o selecciónalas.</p>
+                                <p class="nota" data-i18n="formatos">JPG, PNG, WebP o HEIC. Hasta 6 MB.</p>
+                                <label class="btn sec">
+                                    <span data-i18n="seleccionarImagenes">Seleccionar imágenes</span>
+                                    <input name="foto" type="file" accept=".jpg,.jpeg,.png,.webp,.heic,.heif,image/jpeg,image/png,image/webp,image/heic,image/heif,image/heic-sequence,image/heif-sequence" multiple>
+                                </label>
+                            </div>
+                            <div class="relleno" id="seccion-previas"></div>
+                            <div class="form-seccion-acciones">
+                                <button class="btn" type="submit" id="form-seccion-enviar" data-i18n="guardarApartado">Guardar apartado</button>
+                                <button class="btn sec" type="button" id="form-seccion-cancelar" data-i18n="cancelarTatuador">Cancelar</button>
+                                <button class="btn sec" type="button" id="form-seccion-quitar" hidden data-i18n="quitarApartado">Quitar apartado</button>
+                            </div>
+                        </form>
+                        <div class="lista-editor" id="lista-fotos-seccion"></div>
+                    </section>
+                    <section class="panel-bloque panel-artistas" data-panel="tatuadores" hidden>
+                        <div class="artistas-layout" id="artistas-layout">
+                            <div class="artistas-lista-panel" id="artistas-lista-panel">
+                                <header class="artistas-cabeza">
+                                    <div>
+                                        <h2>
+                                            <span data-i18n="artistasTitulo">Artistas del sitio</span>
+                                            <span class="artistas-count" id="artistas-count">0</span>
+                                        </h2>
+                                        <p class="nota" data-i18n="tatuadoresNota">Gestiona los artistas que aparecen en la página.</p>
+                                        <p class="nota" data-i18n="artistasOrdenHint">Arrastra con el asa para cambiar el orden.</p>
+                                    </div>
+                                    <button type="button" class="btn" id="btn-agregar-artista">
+                                        <span aria-hidden="true">+</span>
+                                        <span data-i18n="agregarTatuador">Agregar artista</span>
+                                    </button>
+                                </header>
+                                <div class="lista-artistas" id="lista-artistas"></div>
+                            </div>
+                            <div class="artistas-form-panel" id="artistas-form-panel" hidden>
+                                <button type="button" class="artistas-volver" id="artista-volver">
+                                    <span aria-hidden="true">‹</span>
+                                    <span data-i18n="pestanaTatuadores">Artistas</span>
+                                </button>
+                                <h3 id="artista-titulo">Agregar artista</h3>
+                                <form id="form-artista" class="form-tatuador">
+                                    <div class="form-seccion-tabs" role="tablist" aria-label="Idioma">
+                                        <button type="button" role="tab" data-artista-lang="es" aria-selected="true">ES</button>
+                                        <button type="button" role="tab" data-artista-lang="en" aria-selected="false">EN</button>
+                                    </div>
+                                    <label class="artista-campo">
+                                        <span data-i18n="nombreTatuador">Nombre</span>
+                                        <input name="nombre" required maxlength="80">
+                                    </label>
+                                    <div data-artista-panel="es">
+                                        <label class="artista-campo">
+                                            <span data-i18n="estiloTatuador">Estilo</span>
+                                            <input name="estilo_es" maxlength="160">
+                                        </label>
+                                        <label class="artista-campo">
+                                            <span data-i18n="bioTatuador">Biografía</span>
+                                            <textarea name="bio_es" maxlength="2000" rows="5"></textarea>
+                                        </label>
+                                    </div>
+                                    <div data-artista-panel="en" hidden>
+                                        <label class="artista-campo">
+                                            <span>Style</span>
+                                            <input name="estilo_en" maxlength="160">
+                                        </label>
+                                        <label class="artista-campo">
+                                            <span>Biography</span>
+                                            <textarea name="bio_en" maxlength="2000" rows="5"></textarea>
+                                        </label>
+                                    </div>
+                                    <div class="artista-foto-bloque">
+                                        <span data-i18n="fotoPerfil">Foto de perfil</span>
+                                        <div class="artista-foto-fila">
+                                            <div class="artista-foto-preview" id="artista-foto-preview">
+                                                <img class="vista-foto" id="artista-vista" alt="" hidden>
+                                                <span class="artista-iniciales" id="artista-iniciales" hidden></span>
+                                            </div>
+                                            <label class="btn sec artista-cambiar-foto">
+                                                <span data-i18n="cambiarFoto">Cambiar foto</span>
+                                                <input name="foto" type="file" accept=".jpg,.jpeg,.png,.webp,.heic,.heif,image/jpeg,image/png,image/webp,image/heic,image/heif,image/heic-sequence,image/heif-sequence">
+                                            </label>
+                                        </div>
+                                        <p class="nota" data-i18n="formatos">JPG, PNG, WebP o HEIC. Hasta 6 MB.</p>
+                                        <p class="nota" id="artista-archivo" hidden></p>
+                                    </div>
+                                    <div class="acciones form-artista-acciones">
+                                        <button class="btn sec" type="button" id="artista-cancelar" data-i18n="cancelarTatuador">Cancelar</button>
+                                        <button class="btn" type="submit" id="artista-enviar">Guardar artista</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="panel-bloque" data-panel="horario" hidden>
+                        <div class="horario-cabeza">
+                            <h3 data-i18n="horarioTitulo">Horario de atención</h3>
+                        </div>
+                        <div class="horario-tabla-cabeza" aria-hidden="true">
+                            <span data-i18n="horarioDia">Día</span>
+                            <span data-i18n="abre">Abre</span>
+                            <span data-i18n="cierra">Cierra</span>
+                            <span data-i18n="cerrado">Cerrado</span>
+                        </div>
+                        <form id="form-horario"></form>
+                    </section>
+                    <section class="panel-bloque panel-medios" data-panel="medios" hidden>
+                        <header class="medios-cabeza">
+                            <h2 data-i18n="portafolioTitulo">Portafolio por artista</h2>
+                            <p class="nota" data-i18n="portafolioSub">Organiza las fotos de cada artista.</p>
+                        </header>
+                        <div class="medios-artistas" id="fotos-artistas-chips" role="tablist" aria-label="Artistas"></div>
+                        <p class="nota medios-hint" data-i18n="fotosOrdenHint">Arrastra las fotos para cambiar el orden.</p>
+                        <form id="form-foto" class="form-foto-medios">
+                            <label class="sr-only"><span data-i18n="tatuajeArtista">Artista</span>
+                                <select name="artista_id" id="foto-artista" required>
+                                    <option value="" disabled selected data-i18n="tatuajeArtistaPh">Elige un artista</option>
+                                </select>
+                            </label>
+                            <div class="zona-carga-fotos" id="zona-carga-fotos">
+                                <p class="zona-carga-titulo" data-i18n="arrastrarFotos">Arrastra fotos aquí o selecciona archivos</p>
+                                <p class="nota" data-i18n="formatosFotos">JPG, PNG o WebP. Hasta 6 MB.</p>
+                                <label class="btn zona-carga-btn" id="foto-subir-label">
+                                    <span data-i18n="subirFotos">+ Subir fotos</span>
+                                    <input name="foto" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required>
+                                </label>
+                            </div>
+                            <p class="nota nombre-archivo" id="foto-nombre" hidden></p>
+                            <div class="foto-preview-trabajo" id="foto-preview" hidden>
+                                <img id="foto-vista" alt="">
+                                <button class="lapiz-foto" id="foto-recorte" type="button" aria-label="Recortar foto">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg>
+                                </button>
+                            </div>
+                            <div class="acciones form-foto-acciones" id="form-foto-acciones" hidden>
+                                <button class="btn" type="submit" id="foto-enviar" data-i18n="guardarFoto">Guardar foto</button>
+                                <button class="btn sec" type="button" id="foto-cancelar" data-i18n="cancelarTatuador">Cancelar</button>
+                            </div>
+                        </form>
+                        <div class="lista-editor lista-fotos-grid" id="lista-fotos"></div>
+                        <header class="medios-cabeza medios-estudio-cabeza">
+                            <h2 data-i18n="estudioFotos">Fotos del estudio</h2>
+                            <p class="nota" data-i18n="estudioFotosNota">Muestra espacios de tu estudio: estaciones, recepción, etc.</p>
+                        </header>
+                        <div class="lista-editor lista-fotos-grid lista-estudio-grid" id="lista-estudio"></div>
+                        <form id="form-estudio" class="form-estudio-medios">
+                            <h3 id="estudio-form-titulo" data-i18n="nuevaFotoEstudio">Nueva foto</h3>
+                            <div class="form-seccion-tabs" role="tablist" aria-label="Idioma">
+                                <button type="button" role="tab" data-estudio-lang="es" aria-selected="true">ES</button>
+                                <button type="button" role="tab" data-estudio-lang="en" aria-selected="false">EN</button>
+                            </div>
+                            <div data-estudio-panel="es" class="idioma-panel">
+                                <label class="campo-idioma"><span data-i18n="estudioTituloLabel">Nombre</span><input name="titulo_es" maxlength="80" data-i18n-ph="estudioTitulo" placeholder="Nombre, por ejemplo Estaciones"></label>
+                                <label class="campo-idioma"><span data-i18n="detalleLabel">Detalle</span><input name="detalle_es" maxlength="160" placeholder="Detalle"></label>
+                            </div>
+                            <div data-estudio-panel="en" class="idioma-panel" hidden>
+                                <label class="campo-idioma"><span>Name</span><input name="titulo_en" maxlength="80" placeholder="Name, for example Stations"></label>
+                                <label class="campo-idioma"><span>Detail</span><input name="detalle_en" maxlength="160" placeholder="Detail"></label>
+                            </div>
+                            <p class="nota" data-i18n="formatosFotos">JPG, PNG o WebP. Hasta 6 MB.</p>
+                            <label class="btn sec zona-carga-btn">
+                                <span data-i18n="cambiarFoto">Cambiar foto</span>
+                                <input name="foto" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+                            </label>
+                            <p class="nota" id="estudio-archivo" hidden></p>
+                            <div class="foto-preview-estudio" id="estudio-preview" hidden>
+                                <img id="estudio-vista" alt="">
+                                <button class="lapiz-foto" id="estudio-recorte" type="button" aria-label="Recortar foto">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg>
+                                </button>
+                            </div>
+                            <div class="acciones">
+                                <button class="btn" type="submit" id="estudio-enviar" data-i18n="guardarEstudio">Guardar foto</button>
+                                <button class="btn sec" type="button" id="estudio-cancelar" hidden data-i18n="cancelarTatuador">Cancelar</button>
+                            </div>
+                        </form>
+                    </section>
+                    <section class="panel-bloque panel-videos" data-panel="videos" hidden>
+                        <header class="videos-cabeza">
+                            <div class="videos-cabeza-icono" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"></rect><path d="M17 10l4-2v8l-4-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>
+                            </div>
+                            <div>
+                                <h2 data-i18n="videosTitulo">Videos del estudio</h2>
+                                <p class="nota" data-i18n="videosNota">Comparte videos de tu trabajo y del estudio.</p>
+                            </div>
+                        </header>
+                        <form id="form-titulo-videos" class="form-titulo-videos">
+                            <h3 data-i18n="tituloSeccionVideos">Título de la sección</h3>
+                            <p class="nota" data-i18n="tituloSeccionVideosNota">Edita el rótulo y el título que aparecen encima de los videos.</p>
+                            <div class="form-seccion-tabs" role="tablist" aria-label="Idioma">
+                                <button type="button" role="tab" data-titulo-video-lang="es" aria-selected="true">ES</button>
+                                <button type="button" role="tab" data-titulo-video-lang="en" aria-selected="false">EN</button>
+                            </div>
+                            <div class="idioma-panel" data-titulo-video-panel="es">
+                                <label class="campo-idioma"><span data-i18n="rotuloVideos">Texto pequeño</span><input name="reco" maxlength="80" required></label>
+                                <label class="campo-idioma"><span data-i18n="tituloVideos">Título</span><input name="enVideo" maxlength="80" required></label>
+                            </div>
+                            <div class="idioma-panel" data-titulo-video-panel="en" hidden>
+                                <label class="campo-idioma"><span data-i18n="rotuloVideos">Eyebrow</span><input name="reco_en" maxlength="80" required></label>
+                                <label class="campo-idioma"><span data-i18n="tituloVideos">Title</span><input name="enVideo_en" maxlength="80" required></label>
+                            </div>
+                            <div class="form-video-acciones">
+                                <button class="btn" type="submit" data-i18n="guardarTituloVideos">Guardar título</button>
+                            </div>
+                        </form>
+                        <form id="form-video" class="form-video">
+                            <h3 id="video-form-titulo" data-i18n="agregarVideo">Agregar video</h3>
+                            <div class="video-form-grid">
+                                <div class="video-form-campos">
+                                    <div class="form-seccion-tabs" role="tablist" aria-label="Idioma">
+                                        <button type="button" role="tab" data-video-lang="es" aria-selected="true">ES</button>
+                                        <button type="button" role="tab" data-video-lang="en" aria-selected="false">EN</button>
+                                    </div>
+                                    <div data-video-panel="es" class="idioma-panel">
+                                        <label class="campo-idioma"><span data-i18n="videoPh">Título</span><input name="titulo_es" maxlength="120" placeholder="Título"></label>
+                                    </div>
+                                    <div data-video-panel="en" class="idioma-panel" hidden>
+                                        <label class="campo-idioma"><span>Title</span><input name="titulo_en" maxlength="120" placeholder="Title"></label>
+                                    </div>
+                                    <label class="campo-idioma">
+                                        <span data-i18n="enlaceVideo">Enlace del video</span>
+                                        <input name="url" required type="url" maxlength="500" placeholder="https://www.youtube.com/watch?v=...">
+                                    </label>
+                                    <p class="nota" data-i18n="enlaceVideoNota">Pega un enlace de YouTube, Vimeo o Instagram.</p>
+                                </div>
+                                <div class="video-preview" id="video-preview" hidden>
+                                    <div class="video-preview-marco">
+                                        <img id="video-preview-img" alt="">
+                                        <span class="video-preview-play" aria-hidden="true">▶</span>
+                                    </div>
+                                    <p class="nota" id="video-preview-host"></p>
+                                </div>
+                            </div>
+                            <div class="video-portada-control">
+                                <label class="campo-idioma">
+                                    <span data-i18n="portadaVideo">Miniatura personalizada (opcional)</span>
+                                    <input type="file" name="portada_file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp">
+                                </label>
+                                <p class="nota" data-i18n="portadaVideoNota">JPG, PNG o WebP. Hasta 6 MB. Si la agregas, será la imagen que abra el enlace del video.</p>
+                                <div class="video-portada-acciones">
+                                    <button class="btn sec" type="button" id="video-portada-ajustar" hidden data-i18n="ajustarPortadaVideo">Ajustar encuadre</button>
+                                    <button class="btn sec" type="button" id="video-portada-quitar" hidden data-i18n="quitarPortadaVideo">Quitar miniatura</button>
+                                </div>
+                            </div>
+                            <div class="form-video-acciones">
+                                <button class="btn" type="submit" id="video-enviar" data-i18n="agregarVideo">Agregar video</button>
+                                <button class="btn sec" type="button" id="video-cancelar" hidden data-i18n="cancelarTatuador">Cancelar</button>
+                            </div>
+                        </form>
+                        <h3 class="videos-lista-titulo" data-i18n="videosAgregados">Videos agregados</h3>
+                        <div class="lista-videos" id="lista-videos"></div>
+                    </section>
+                    <section class="panel-bloque panel-viajes" data-panel="viajes" hidden>
+                        <header class="viajes-cabeza">
+                            <h2 data-i18n="viajesTitulo">Viajes del estudio</h2>
+                            <p class="nota" data-i18n="viajesSub">Anuncia las ciudades y fechas de tus próximas visitas.</p>
+                        </header>
+                        <form id="form-rotulo-viajes" class="form-titulo-videos form-rotulo-viajes">
+                            <h3 data-i18n="tituloSeccionVideos">Título de la sección</h3>
+                            <p class="nota" data-i18n="rotuloViajesNota">Edita el rótulo y el título que aparecen encima de los viajes.</p>
+                            <div class="form-seccion-tabs" role="tablist" aria-label="Idioma">
+                                <button type="button" role="tab" data-rotulo-viajes-lang="es" aria-selected="true">ES</button>
+                                <button type="button" role="tab" data-rotulo-viajes-lang="en" aria-selected="false">EN</button>
+                            </div>
+                            <div class="idioma-panel" data-rotulo-viajes-panel="es">
+                                <label class="campo-idioma"><span data-i18n="rotuloVideos">Texto pequeño</span><input name="rotulo_es" maxlength="80" required></label>
+                                <label class="campo-idioma"><span data-i18n="tituloVideos">Título</span><input name="titulo_es" maxlength="80" required></label>
+                            </div>
+                            <div class="idioma-panel" data-rotulo-viajes-panel="en" hidden>
+                                <label class="campo-idioma"><span data-i18n="rotuloVideos">Eyebrow</span><input name="rotulo_en" maxlength="80" required></label>
+                                <label class="campo-idioma"><span data-i18n="tituloVideos">Title</span><input name="titulo_en" maxlength="80" required></label>
+                            </div>
+                            <div class="form-video-acciones">
+                                <button class="btn" type="submit" data-i18n="guardarTituloVideos">Guardar título</button>
+                            </div>
+                        </form>
+                        <form id="form-viaje" class="form-viaje">
+                            <h3 id="viaje-form-titulo" data-i18n="agregarViaje">Agregar viaje</h3>
+                            <div class="viaje-campos">
+                                <label class="viaje-campo">
+                                    <span data-i18n="ciudadPh">Ciudad</span>
+                                    <input name="ciudad" required maxlength="80" autocomplete="off">
+                                </label>
+                                <label class="viaje-campo">
+                                    <span data-i18n="paisViaje">País</span>
+                                    <select name="pais" required></select>
+                                    <span class="nota" data-i18n="paisBusca">Escribe el nombre para encontrarlo.</span>
+                                </label>
+                                <div class="viaje-fechas-campos">
+                                    <label class="viaje-campo">
+                                        <span id="fecha-etiqueta" data-i18n="fechaInicio">Fecha de inicio</span>
+                                        <input name="fecha" type="text" inputmode="numeric" placeholder="dd/mm/aaaa" required maxlength="10" autocomplete="off">
+                                    </label>
+                                    <label class="viaje-rango-switch switch-marca">
+                                        <input type="checkbox" id="viaje-rango">
+                                        <span class="switch-pista" aria-hidden="true"></span>
+                                        <span class="switch-txt" data-i18n="fechaRango">El viaje dura más de un día</span>
+                                    </label>
+                                    <label class="viaje-campo" id="viaje-hasta" hidden>
+                                        <span data-i18n="fechaRegreso">Fecha de regreso</span>
+                                        <input name="fecha_fin" type="text" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" autocomplete="off">
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-seccion-tabs viaje-detalle-tabs" role="tablist" aria-label="Idioma">
+                                <button type="button" role="tab" data-viaje-lang="es" aria-selected="true">ES</button>
+                                <button type="button" role="tab" data-viaje-lang="en" aria-selected="false">EN</button>
+                            </div>
+                            <label class="viaje-campo viaje-detalle" data-viaje-panel="es">
+                                <span data-i18n="detalleViaje">Detalle del viaje</span>
+                                <textarea name="detalle_es" maxlength="240" rows="3" data-i18n-ph="detalleViajePh" placeholder="Notas, ubicación o detalles para quien reserva"></textarea>
+                            </label>
+                            <label class="viaje-campo viaje-detalle" data-viaje-panel="en" hidden>
+                                <span>Trip detail</span>
+                                <textarea name="detalle_en" maxlength="240" rows="3" placeholder="Notes, location, or details for guests"></textarea>
+                            </label>
+                            <div class="form-viaje-acciones">
+                                <button class="btn" type="submit" id="viaje-enviar" data-i18n="agregarViaje">Agregar viaje</button>
+                                <button class="btn sec" type="button" id="viaje-cancelar" hidden data-i18n="cancelarTatuador">Cancelar</button>
+                            </div>
+                        </form>
+                        <h3 class="viajes-lista-titulo" data-i18n="viajesAgregados">Viajes agregados</h3>
+                        <div class="lista-viajes" id="lista-viajes"></div>
+                    </section>
+                    <section class="panel-bloque panel-pagos" data-panel="pagos" hidden>
+                        <header class="secciones-cabeza pagos-cabeza">
+                            <h2>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"></circle><circle cx="14" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"></circle><circle cx="11" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"></circle></svg>
+                                <span data-i18n="pagosConfigTitulo">Configuración de pagos</span>
+                            </h2>
+                            <p class="nota" data-i18n="pagosConfigSub">Administra el botón de pago y consulta los pagos recibidos.</p>
+                        </header>
+                        <article class="tarjeta-pagos">
+                            <h3>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L11 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path><path d="M14 11a5 5 0 0 0-7.07 0L4.81 13.12a5 5 0 0 0 7.07 7.07L13 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+                                <span data-i18n="pagoBotonTitulo">Botón de pago</span>
+                            </h3>
+                            <div class="pago-toggle-fila">
+                                <span class="nombre" data-i18n="pagoTexto">Mostrar el botón de pago en la página</span>
+                                <label class="switch-marca">
+                                    <input type="checkbox" id="mostrar-pago" aria-describedby="mostrar-pago-txt">
+                                    <span class="switch-pista" aria-hidden="true"></span>
+                                    <span class="switch-txt" id="mostrar-pago-txt" data-i18n="visibleBloque">Visible</span>
+                                </label>
+                            </div>
+                            <label class="pago-deposito-etiqueta" for="deposito-pesos" data-i18n="depositoMonto">Depósito de reserva</label>
+                            <div class="pago-deposito-grupo">
+                                <span class="pago-deposito-lado" aria-hidden="true">$</span>
+                                <input id="deposito-pesos" type="text" inputmode="numeric" autocomplete="off" aria-describedby="deposito-monto-nota">
+                                <span class="pago-deposito-lado" aria-hidden="true">COP</span>
+                            </div>
+                            <p class="nota" id="deposito-monto-nota" data-i18n="depositoMontoNota">Este monto usa el botón Pagar de la página. Los flash se cobran con el valor acordado en el formulario.</p>
+                        </article>
+                        <article class="tarjeta-pagos">
+                            <h3>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10a1 1 0 0 1 1 1V20l-3-1.5L12 20l-3-1.5L6 20V4.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M9 8h6M9 12h6M9 16h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+                                <span data-i18n="pagosLista">Pagos recibidos</span>
+                            </h3>
+                            <div class="lista-editor lista-pagos" id="lista-pagos"></div>
+                        </article>
+                    </section>
+                    <div class="barra-guardar">
+                        <p class="nota aviso-cambios" hidden></p>
+                        <button class="btn" type="button" id="guardar-abajo" data-i18n="guardarCambios">Guardar cambios</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+    <div id="recorte" class="recorte" hidden>
+        <div class="recorte-caja" role="dialog" aria-modal="true" aria-labelledby="recorte-titulo">
+            <h3 id="recorte-titulo" data-i18n="recortarTitulo">Recortar foto</h3>
+            <div class="recorte-marco" id="recorte-marco">
+                <img id="recorte-img" alt="">
+            </div>
+            <label class="recorte-zoom"><span data-i18n="zoomFoto">Zoom</span><input id="recorte-zoom" type="range" min="1" max="3" step="0.01" value="1"></label>
+            <div class="acciones">
+                <button type="button" class="btn sec" id="recorte-centrar" data-i18n="centrarFoto">Centrar</button>
+                <button type="button" class="btn" id="recorte-usar" data-i18n="usarRecorte">Guardar</button>
+                <button type="button" class="btn sec" id="recorte-cancelar" data-i18n="cancelarTatuador">Cancelar</button>
+            </div>
+        </div>
+    </div>
+    <script src="confirma.js?v=1"></script>
+    <script src="paises.js?v=3"></script>
+    <script src="panel.js?v=14"></script>
+    <script src="perfil.js?v=2"></script>
+    <script src="volver.js?v=1"></script>
+</body>
+</html>

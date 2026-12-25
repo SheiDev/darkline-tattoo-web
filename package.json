@@ -1,0 +1,25 @@
+{
+  "name": "darkline-ink-gallery",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.26.2",
+  "engines": {
+    "node": ">=20"
+  },
+  "description": "API y página de Darkline Ink Gallery",
+  "scripts": {
+    "start": "node src/server.js",
+    "db:start": "node scripts/start-db.js",
+    "db:setup": "node scripts/setup-db.js",
+    "client:dev": "cd client && node node_modules/vite/bin/vite.js",
+    "client:build": "cd client && node node_modules/typescript/bin/tsc -p tsconfig.json --noEmit && node node_modules/vite/bin/vite.js build",
+    "qa:unit": "node --test tests/*.test.cjs"
+  },
+  "dependencies": {
+    "bcrypt": "5.1.1",
+    "express": "^4.21.2",
+    "heic-convert": "^2.1.0",
+    "nodemailer": "^10.6.1",
+    "pg": "^8.16.0"
+  }
+}

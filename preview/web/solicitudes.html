@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script>
+        try { if (localStorage.getItem("darkline-tema") === "claro") document.documentElement.classList.add("claro"); } catch (e) {}
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Solicitudes · Darkline Ink Gallery</title>
+    <link rel="stylesheet" href="style.css?v=72">
+    <link rel="stylesheet" href="solicitudes.css?v=9">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="pagina-cita">
+    <header id="top">
+        <div class="wrap">
+            <a href="index.html"><img src="../logo.png" alt="Darkline Ink Gallery"></a>
+            <div class="barra-tools" id="tools">
+                <button class="tool tool-icon" id="idioma" type="button" aria-label="Cambiar a inglés">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"></circle><ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="1.5"></ellipse><path d="M3 12h18" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>
+                </button>
+                <button class="tool tool-icon" id="tema" type="button" aria-pressed="false" aria-label="Versión clara">
+                    <svg class="ico-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+                    <svg class="ico-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.5a7.5 7.5 0 1 0 5 12.5A6 6 0 0 1 15.5 3.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="wrap">
+            <a class="volver-cita" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 7l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span data-i18n="volver">Volver atrás</span></a>
+            <article class="ficha-cita cita-lista lista-solicitudes">
+                <div class="crm-cabeza">
+                    <h1 data-i18n="titulo">Solicitudes</h1>
+                    <div class="crm-vista-barra">
+                        <div class="crm-vista-tabs" role="group" aria-label="Vista">
+                            <button type="button" class="chip" id="vista-lista" aria-pressed="true" data-i18n="vistaLista">Lista</button>
+                            <button type="button" class="chip" id="vista-calendario" aria-pressed="false" data-i18n="vistaCalendario">Calendario</button>
+                            <button type="button" class="chip" id="vista-manana" aria-pressed="false" data-i18n="vistaManana">Mañana</button>
+                        </div>
+                    </div>
+                </div>
+                <p class="crm-excel" id="excel-nota" hidden></p>
+                <p class="crm-excel" id="estado-aviso" hidden></p>
+                <div class="crm-herramientas" id="herramientas" hidden>
+                    <div class="crm-herramientas-fila">
+                        <label class="crm-buscar" id="buscar-caja">
+                            <span class="crm-sr" data-i18n="buscar">Buscar</span>
+                            <input id="buscar" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Nombre, teléfono o artista">
+                        </label>
+                        <div class="crm-barra-botones">
+                            <button type="button" class="chip" id="nueva-btn" aria-expanded="false" aria-controls="nueva-panel" data-i18n="agregar">Agregar</button>
+                            <button type="button" class="chip" id="filtros-btn" aria-expanded="false" aria-controls="filtros-panel">
+                                <span class="crm-filtros-desk" data-i18n="filtros">Filtros</span>
+                                <span class="crm-filtros-movil" data-i18n="filtrar">Filtrar</span>
+                                <span id="filtros-cuenta"></span>
+                                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>
+                            </button>
+                            <div class="crm-mas" id="mas">
+                                <button type="button" class="chip" id="mas-btn" aria-haspopup="true" aria-expanded="false" aria-controls="mas-menu">
+                                    <span data-i18n="acciones">Acciones</span>
+                                    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>
+                                </button>
+                                <div class="crm-mas-menu" id="mas-menu" hidden role="menu">
+                                    <a class="crm-mas-item" id="descargar" role="menuitem" href="/api/solicitudes/excel" data-i18n="exportar">Exportar</a>
+                                    <a class="crm-mas-item" id="descargar-confirmadas" role="menuitem" href="/api/solicitudes/excel?estado=confirmada" data-i18n="exportarConfirmadas">Exportar confirmadas</a>
+                                    <button type="button" class="crm-mas-item" id="importar-btn" role="menuitem" data-i18n="importar">Importar</button>
+                                    <a class="crm-mas-item" id="respaldo-btn" role="menuitem" href="/api/respaldo" data-i18n="respaldo">Descargar respaldo</a>
+                                    <button type="button" class="crm-mas-item" id="restaurar-btn" role="menuitem" data-i18n="restaurar">Restaurar respaldo</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="crm-estados" id="filtro-estados" role="group" aria-label="Estado"></div>
+                    <div class="crm-stats-wrap" id="crm-stats-wrap" hidden>
+                        <button type="button" class="chip crm-stats-btn" id="stats-btn" aria-expanded="false" aria-controls="crm-stats">
+                            <span data-i18n="statsTitulo">Estadísticas</span>
+                            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>
+                        </button>
+                        <section class="crm-stats" id="crm-stats" hidden>
+                            <div class="crm-stats-cabeza">
+                                <h2 data-i18n="statsTitulo">Estadísticas</h2>
+                                <div class="crm-stats-periodo">
+                                    <label>
+                                        <span data-i18n="statsPeriodo">Período</span>
+                                        <select id="stats-periodo">
+                                            <option value="7" data-i18n="stats7">Últimos 7 días</option>
+                                            <option value="30" selected data-i18n="stats30">Últimos 30 días</option>
+                                            <option value="mes" data-i18n="statsMes">Este mes</option>
+                                            <option value="todo" data-i18n="statsTodo">Todo</option>
+                                        </select>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="crm-stats-kpis" id="stats-kpis"></div>
+                            <div class="crm-stats-bloques">
+                                <div class="crm-stats-bloque">
+                                    <h3 data-i18n="statsCanal">Por canal</h3>
+                                    <ul class="crm-stats-lista" id="stats-canal"></ul>
+                                </div>
+                                <div class="crm-stats-bloque">
+                                    <h3 data-i18n="statsEstado">Por estado</h3>
+                                    <ul class="crm-stats-lista" id="stats-estado"></ul>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                    <div class="crm-filtros-fondo" id="filtros-fondo" hidden></div>
+                    <div class="crm-panel" id="filtros-panel" hidden>
+                        <div class="crm-panel-cabeza">
+                            <h2 data-i18n="filtros">Filtros</h2>
+                        </div>
+                        <label><span data-i18n="orden">Orden</span>
+                            <select id="filtro-orden">
+                                <option value="reciente" data-i18n="ordenReciente">Más recientes</option>
+                                <option value="az" data-i18n="ordenAz">A → Z</option>
+                                <option value="za" data-i18n="ordenZa">Z → A</option>
+                            </select>
+                        </label>
+                        <label><span data-i18n="tipo">Tipo</span><select id="filtro-tipo"></select></label>
+                        <label><span data-i18n="origen">Origen</span><select id="filtro-origen"></select></label>
+                        <label><span data-i18n="artista">Artista</span><select id="filtro-artista"></select></label>
+                        <label><span data-i18n="desde">Recibida desde</span><input id="filtro-desde" type="date"></label>
+                        <label><span data-i18n="hasta">Recibida hasta</span><input id="filtro-hasta" type="date"></label>
+                        <label><span data-i18n="cuando">Fecha tentativa</span><input id="filtro-tentativa" type="date"></label>
+                        <div class="crm-panel-acciones">
+                            <button type="button" class="crm-limpiar" id="filtros-limpiar" data-i18n="limpiar">Limpiar</button>
+                            <button type="button" class="btn" id="filtros-aplicar" data-i18n="aplicarFiltros">Aplicar</button>
+                        </div>
+                    </div>
+                    <section class="crm-nueva" id="nueva-panel" hidden>
+                        <h2 data-i18n="agregarTitulo">Nueva solicitud</h2>
+                        <form id="form-nueva">
+                            <div class="crm-nueva-grid">
+                                <label><span data-i18n="tipo">Tipo</span>
+                                    <select name="tipo" required>
+                                        <option value="cita" data-i18n="cita">Cita</option>
+                                        <option value="asesoria" data-i18n="asesoria">Asesoría</option>
+                                    </select>
+                                </label>
+                                <label><span data-i18n="origen">Origen</span>
+                                    <select name="origen" required>
+                                        <option value="web" data-i18n="origenWeb">Página web</option>
+                                        <option value="whatsapp" data-i18n="origenWhatsapp">WhatsApp</option>
+                                        <option value="instagram" data-i18n="origenInstagram">Instagram</option>
+                                        <option value="facebook" data-i18n="origenFacebook">Facebook</option>
+                                    </select>
+                                </label>
+                                <label><span data-i18n="artista">Artista</span>
+                                    <select name="artista" required>
+                                        <option value="rafael" data-i18n="rafael">Rafael</option>
+                                        <option value="dariz" data-i18n="dariz">Dariz Ink</option>
+                                        <option value="sin" data-i18n="sin">Sin preferencia</option>
+                                    </select>
+                                </label>
+                                <label><span data-i18n="tinta">Tinta</span>
+                                    <select name="tinta" required>
+                                        <option value="negro" data-i18n="negro">Negro</option>
+                                        <option value="color" data-i18n="color">Color</option>
+                                    </select>
+                                </label>
+                                <label><span data-i18n="nombre">Nombre</span><input name="nombre" type="text" required autocomplete="name"></label>
+                                <label><span data-i18n="tel">Teléfono</span><input name="telefono" type="tel" required autocomplete="tel"></label>
+                                <label><span data-i18n="tamano">Tamaño</span><input name="tamano" type="text" required></label>
+                                <label><span data-i18n="zona">Ubicación</span><input name="zona" type="text" required></label>
+                                <label class="crm-nueva-ancho"><span data-i18n="idea">Descripción</span><textarea name="idea" required></textarea></label>
+                                <label><span data-i18n="cuando">Fecha tentativa</span><input name="cuando" type="date"></label>
+                                <label><span data-i18n="hora">Hora</span><input name="hora" type="time"></label>
+                            </div>
+                            <div class="crm-nueva-acciones">
+                                <button type="submit" class="btn" id="nueva-guardar" data-i18n="guardarNueva">Guardar</button>
+                                <button type="button" class="btn sec" id="nueva-cancelar" data-i18n="cancelar">Cancelar</button>
+                                <p class="crm-nueva-aviso" id="nueva-aviso" hidden></p>
+                            </div>
+                        </form>
+                    </section>
+                </div>
+                <section class="crm-calendario" id="crm-calendario" hidden>
+                    <div class="crm-cal-cabeza">
+                        <button type="button" class="chip" id="cal-prev" aria-label="Mes anterior">‹</button>
+                        <h2 id="cal-titulo">Calendario</h2>
+                        <button type="button" class="chip" id="cal-next" aria-label="Mes siguiente">›</button>
+                    </div>
+                    <div class="crm-cal-leyenda" id="cal-leyenda"></div>
+                    <div class="crm-cal-grid" id="cal-grid"></div>
+                </section>
+                <section class="crm-manana" id="crm-manana" hidden>
+                    <div class="crm-manana-cabeza">
+                        <h2 data-i18n="mananaTitulo">Recordatorios de mañana</h2>
+                        <p class="crm-manana-texto" data-i18n="mananaTexto">Citas confirmadas para mañana. Abre WhatsApp para enviar el recordatorio.</p>
+                    </div>
+                    <ul class="crm-manana-lista" id="manana-lista"></ul>
+                </section>
+                <input id="importar" type="file" accept=".xlsx,.xls,.csv,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+                <input id="restaurar" type="file" accept=".json,application/json" hidden>
+                <p class="nota" id="estado"></p>
+                <div id="lista"></div>
+            </article>
+        </div>
+    </main>
+    <script src="solicitudes.js?v=8"></script>
+    <script src="perfil.js?v=3"></script>
+    <script src="volver.js?v=1"></script>
+</body>
+</html>

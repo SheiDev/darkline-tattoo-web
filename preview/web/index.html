@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script>
+        try {
+            if (localStorage.getItem("darkline-tema") === "claro") document.documentElement.classList.add("claro");
+            if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anima");
+        } catch (e) {}
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Darkline Ink Gallery</title>
+    <link rel="stylesheet" href="style.css?v=89">
+
+    <style>
+        body {
+            margin: 0;
+            background-color: #090909;
+            color: #f4f4f4;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 3px;
+            background: #ffd60a;
+            z-index: 80;
+        }
+        #top {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            height: 76px;
+            background: rgba(9, 9, 9, 0.82);
+            border-bottom: 1px solid #2c2c2c;
+            backdrop-filter: blur(16px);
+        }
+        #top .wrap {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            height: 100%;
+        }
+        #top img {
+            height: 46px;
+            width: auto;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header id="top">
+        <div class="wrap">
+            <a href="#inicio">
+                <img src="../logo.png" alt="Darkline Ink Gallery">
+            </a>
+            <nav id="nav">
+                <a href="#artistas" data-bloque="artistas" data-i18n="artistas">Artistas</a>
+                <a href="#trabajos" data-bloque="trabajos" data-i18n="trabajos">Trabajos</a>
+                <a href="#proceso" data-bloque="agenda" data-i18n="proceso">Horario y citas</a>
+                <a href="#contacto" data-bloque="contacto" data-i18n="contacto">Contacto</a>
+            </nav>
+            <div class="barra-tools" id="tools">
+                <button class="tool tool-icon" id="idioma" type="button" aria-label="Cambiar a inglés">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+                        <ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="1.5"></ellipse>
+                        <path d="M3 12h18" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+                    </svg>
+                </button>
+                <button class="tool tool-icon" id="tema" type="button" aria-pressed="false" aria-label="Versión clara">
+                    <svg class="ico-sol" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+                        <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                    </svg>
+                    <svg class="ico-luna" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M15.5 3.5a7.5 7.5 0 1 0 5 12.5A6 6 0 0 1 15.5 3.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+                    </svg>
+                </button>
+            <div class="perfil" id="perfil">
+                <button class="tool tool-icon perfil-btn" id="entrar" type="button" data-i18n="entrar" aria-label="Entrar" aria-haspopup="menu" aria-expanded="false" aria-controls="perfil-menu">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="8" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+                        <path d="M5.5 19.5c.85-3.35 3.2-5 6.5-5s5.65 1.65 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                    </svg>
+                    <span class="saludo" id="saludo" hidden></span>
+                    <svg class="perfil-caret" viewBox="0 0 12 8" aria-hidden="true" hidden><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+                </button>
+                <div class="perfil-menu" id="perfil-menu" role="menu" hidden>
+                    <a role="menuitem" id="perfil-solicitudes" href="solicitudes.html" data-i18n="solicitudes" hidden>Solicitudes</a>
+                    <a role="menuitem" id="perfil-editar" href="panel.html" data-i18n="editarPagina" hidden>Editar página</a>
+                    <button type="button" role="menuitem" id="perfil-clave" data-i18n="cambiarClave">Cambiar contraseña</button>
+                    <button type="button" role="menuitem" id="perfil-salir" data-i18n="salir">Cerrar sesión</button>
+                    <p class="nota" id="perfil-error" hidden></p>
+                </div>
+            </div>
+            </div>
+            <button class="menu" type="button" aria-expanded="false" aria-controls="nav tools" aria-label="Menú" data-i18n-aria="menu">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+        </div>
+    </header>
+    <main id="inicio">
+        <section class="hero">
+            <button class="lapiz lapiz-bloque lapiz-hero" type="button" id="hero-foto-lapiz" hidden aria-label="Editar fondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+            <div class="wrap hero-grid">
+                <div>
+                    <h1 class="display hero-titulo"><span data-i18n="h1a">TATUAJES</span><span class="h1-b" data-i18n="h1b">CON CARÁCTER.</span><button class="lapiz" type="button" data-editar="hero" hidden aria-label="Editar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></h1>
+                    <p class="bajada"><span data-i18n="bajada">Diseños pensados contigo, desde la primera idea hasta el tatuaje terminado.</span><button class="lapiz" type="button" data-editar="bajada" hidden aria-label="Editar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></p>
+                    <div class="acciones">
+                        <a class="btn" href="asesoria.html" data-i18n="quiero">Cuéntanos tu idea</a>
+                        <p class="acciones-sec">
+                            <a href="#bio" data-i18n="quienes">Quiénes somos</a>
+                            <a href="https://wa.me/573007835079?text=Hola%2C%20escribo%20desde%20la%20p%C3%A1gina%20de%20Darkline%20Ink%20Gallery.%20Quiero%20informaci%C3%B3n%20para%20tatuarme%20en%20Bogot%C3%A1" target="_blank" rel="noopener">WhatsApp</a>
+                        </p>
+                    </div>
+                </div>
+                <div class="stage-box">
+                    <a class="stage" href="#trabajos">
+                        <div class="frame"><svg viewBox="0 0 200 260"><use href="#snake"/></svg></div>
+                        <p class="stage-invite"><span data-i18n="verTrabajos">Ver los trabajos</span></p>
+                    </a>
+                    <button class="lapiz lapiz-stage" type="button" data-editar="verTrabajos" hidden aria-label="Editar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+                </div>
+            </div>
+        </section>
+
+        <section id="bio">
+            <div class="wrap">
+                <article class="bio revelar">
+                    <span data-i18n="quienes">Quiénes somos</span>
+                    <div>
+                        <p data-i18n="bio">Somos un estudio independiente en Bogotá, formado por dos artistas con estilos propios. Nos tomamos el tiempo para entender tu idea y adaptarla a ti, cuidando cada detalle para crear una pieza que quieras llevar siempre.</p>
+                        <p><a href="#artistas" data-i18n="bioLink">Conoce a nuestros artistas</a> <span data-i18n="bioRest">y descubre su trabajo.</span></p>
+                    </div>
+                    <button class="lapiz lapiz-bloque" type="button" data-editar="bio" hidden aria-label="Editar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+                </article>
+            </div>
+        </section>
+
+        <section id="artistas" data-bloque="artistas">
+            <div class="wrap">
+                <div class="sec-head revelar">
+                    <div>
+                        <p class="kicker" data-i18n="por">Por tatuador</p>
+                        <h2 class="display" data-i18n="artistas">Artistas</h2>
+                    </div>
+                </div>
+                <div class="artists" id="artists"></div>
+            </div>
+        </section>
+
+        <section id="trabajos" data-bloque="trabajos">
+            <div class="wrap">
+                <div class="sec-head revelar">
+                    <div>
+                        <p class="kicker" data-i18n="portafolio">Portafolio</p>
+                        <h2 class="display" data-i18n="trabajos">Trabajos</h2>
+                    </div>
+                    <div class="filters" role="group" data-i18n-aria="filtrarTrabajos" aria-label="Filtrar trabajos"></div>
+                </div>
+                <div class="galeria-carril">
+                    <button type="button" class="galeria-paso galeria-atras" data-page="-1" hidden data-i18n-aria="anterior" aria-label="Anterior">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="grid" id="gallery"></div>
+                    <button type="button" class="galeria-paso galeria-sigue" data-page="1" hidden data-i18n-aria="siguiente" aria-label="Siguiente">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Antes y después, fuera del recorrido. Recuperar cuando haya fotos reales.
+        <section id="antes">
+            <div class="wrap">
+                <div class="sec-head revelar">
+                    <div>
+                        <p class="kicker" data-i18n="proceso">Proceso</p>
+                        <h2 class="display" data-i18n="antes">Antes y después</h2>
+                    </div>
+                </div>
+                <div class="ba" id="ba">
+                    <div class="ba-layer after"><svg viewBox="0 0 200 260"><use href="#snake-shade"/></svg></div>
+                    <div class="ba-layer before" id="before"><svg viewBox="0 0 200 260"><use href="#snake"/></svg></div>
+                    <span class="tag before" data-i18n="antesTag">ANTES</span>
+                    <span class="tag after" data-i18n="despuesTag">DESPUÉS</span>
+                    <div class="ba-handle" id="handle" role="slider" tabindex="0" aria-valuemin="8" aria-valuemax="92" aria-valuenow="54" aria-label="Comparar antes y después"></div>
+                </div>
+            </div>
+        </section>
+        -->
+
+        <!-- En video, fuera del recorrido. Recuperar cuando haya videos reales.
+        <section>
+            <div class="wrap">
+                <div class="sec-head revelar">
+                    <div>
+                        <p class="kicker" data-i18n="reco">Recomendaciones</p>
+                        <h2 class="display" data-i18n="enVideo">En video</h2>
+                    </div>
+                </div>
+                <div class="videos">
+                    <article class="video"><div class="shot"><button class="play" type="button" data-open="video" aria-label="Ver recomendación">▶</button></div><div><h3>Cuidado de una pieza nueva</h3><p>Recomendación · 0:40</p></div></article>
+                    <article class="video"><div class="shot"><button class="play" type="button" data-open="video" aria-label="Ver proceso">▶</button></div><div><h3>Línea en el antebrazo</h3><p>Proceso · 0:25</p></div></article>
+                    <article class="video"><div class="shot"><button class="play" type="button" data-open="video" aria-label="Ver estudio">▶</button></div><div><h3>Un día en el estudio</h3><p>Estudio · 0:55</p></div></article>
+                </div>
+            </div>
+        </section>
+        -->
+
+        <section id="videos" data-bloque="videos" hidden>
+            <div class="wrap">
+                <div class="sec-head revelar">
+                    <div>
+                        <p class="kicker" data-i18n="reco">Recomendaciones</p>
+                        <h2 class="display" data-i18n="enVideo">En video</h2>
+                    </div>
+                </div>
+                <div class="videos" id="videos-lista"></div>
+            </div>
+        </section>
+
+        <section id="viajes" data-bloque="viajes" hidden>
+            <div class="wrap">
+                <div class="sec-head revelar">
+                    <div>
+                        <p class="kicker" data-i18n="viajesKicker">El estudio se mueve</p>
+                        <h2 class="display" data-i18n="viajesTitulo">Viajes</h2>
+                    </div>
+                </div>
+                <div class="viaje-lista" id="viajes-lista"></div>
+            </div>
+        </section>
+
+        <section id="proceso" data-bloque="agenda">
+            <div class="wrap">
+                <div class="sec-head revelar">
+                    <div>
+                        <h2 class="display" data-i18n="proceso">Horario y citas</h2>
+                    </div>
+                </div>
+                <div class="agenda">
+                    <div class="panel revelar">
+                        <p class="kicker" data-i18n="horario">Horario</p>
+                        <h3 class="horario" id="horario-resumen" data-i18n="horarioReal">Lun a sáb · 10:00 a 19:00</h3>
+                        <p class="nota" id="horario-nota" data-i18n="domingoCerrado">Domingo cerrado.</p>
+                        <div class="week" id="horario-semana">
+                            <div class="day open revelar" data-dia="lun"><b data-i18n="lun">Lun</b><span data-i18n="abierto">Abierto</span></div>
+                            <div class="day open revelar" data-dia="mar"><b data-i18n="mar">Mar</b><span data-i18n="abierto">Abierto</span></div>
+                            <div class="day open revelar" data-dia="mie"><b data-i18n="mie">Mié</b><span data-i18n="abierto">Abierto</span></div>
+                            <div class="day open revelar" data-dia="jue"><b data-i18n="jue">Jue</b><span data-i18n="abierto">Abierto</span></div>
+                            <div class="day open revelar" data-dia="vie"><b data-i18n="vie">Vie</b><span data-i18n="abierto">Abierto</span></div>
+                            <div class="day open revelar" data-dia="sab"><b data-i18n="sab">Sáb</b><span data-i18n="abierto">Abierto</span></div>
+                            <div class="day revelar" data-dia="dom"><b data-i18n="dom">Dom</b><span data-i18n="cerrado">Cerrado</span></div>
+                            <a class="btn week-cita" href="cita.html" data-i18n="pedirCita">Pedir cita</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pago" data-bloque="pago">
+            <div class="wrap">
+                <div class="cta proceso-cta revelar" id="bloque-pago">
+                    <div>
+                        <h2 class="display" data-i18n="caminos">Realiza tu pago</h2>
+                        <p class="nota" id="deposito-pendiente" hidden><span data-i18n="depositoPendiente">La página de pago se abre cuando el estudio termina de conectar la cuenta. Mientras tanto, el depósito se acuerda por WhatsApp.</span> <a href="https://wa.me/573007835079?text=Hola%2C%20escribo%20desde%20la%20p%C3%A1gina%20de%20Darkline%20Ink%20Gallery.%20Ya%20acord%C3%A9%20la%20cita%20y%20quiero%20hacer%20el%20dep%C3%B3sito." target="_blank" rel="noopener">WhatsApp</a></p>
+                    </div>
+                    <button class="btn" type="button" id="pagar-deposito" data-i18n="pagarDeposito">Pagar</button>
+                    <button class="lapiz lapiz-bloque" type="button" data-editar="pago" hidden aria-label="Editar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+                </div>
+            </div>
+        </section>
+
+        <div id="bloques-extra"></div>
+
+        <section id="estudio" data-bloque="estudio">
+            <div class="wrap">
+                <div class="sec-head revelar">
+                    <div>
+                        <p class="kicker" data-i18n="elLugar">El lugar</p>
+                        <h2 class="display" data-i18n="estudio">Estudio</h2>
+                    </div>
+                </div>
+                <div class="estudio-carril">
+                    <button type="button" class="galeria-paso galeria-atras estudio-atras" data-estudio="-1" hidden data-i18n-aria="anterior" aria-label="Anterior">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="rooms" id="rooms">
+                        <article class="room"><div class="shot"></div><div><h3 data-i18n="estaciones">Estaciones</h3></div></article>
+                        <article class="room"><div class="shot"></div><div><h3 data-i18n="recepcion">Recepción</h3></div></article>
+                        <article class="room"><div class="shot"></div><div><h3 data-i18n="detalle">Detalle</h3></div></article>
+                    </div>
+                    <button type="button" class="galeria-paso galeria-sigue estudio-sigue" data-estudio="1" hidden data-i18n-aria="siguiente" aria-label="Siguiente">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="resenas" data-bloque="resenas">
+            <div class="wrap">
+                <div class="resenas-google revelar">
+                    <div class="resenas-google-marco is-chico">
+                        <iframe
+                            data-resenas-mapa
+                            title="Mapa del estudio"
+                            data-i18n-title="mapaTitulo"
+                            src="https://maps.google.com/maps?q=Cra.+21+%23169-76,+Bogot%C3%A1,+Colombia&ll=4.74966,-74.04393&z=17&hl=es&output=embed&iwloc=near"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            allowfullscreen
+                        ></iframe>
+                    </div>
+                    <div class="resenas-google-meta">
+                        <p class="resenas-google-nota" data-i18n="lugarDireccion">Cra. 21 #169-76, Bogotá</p>
+                        <p class="resenas-google-stars" aria-label="5"><span aria-hidden="true">★★★★★</span></p>
+                        <a class="resenas-google-link" data-i18n="resenasGoogleBtn" href="https://maps.app.goo.gl/rhFuYfwMpdTk4qgo8" target="_blank" rel="noopener">Ver reseñas en Google</a>
+                        <button class="lapiz lapiz-bloque" type="button" data-editar="direccion" hidden aria-label="Editar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="info" data-bloque="info">
+            <div class="wrap">
+                <div class="info-caja revelar">
+                    <div class="sec-head">
+                        <div>
+                            <p class="kicker" data-i18n="infoKicker">Antes de tatuarte</p>
+                            <h2 class="display" data-i18n="infoTitulo">Cuidados y políticas</h2>
+                            <p data-i18n="infoIntro">Lo esencial sobre el depósito, cancelaciones, edad y el cuidado de tu pieza.</p>
+                        </div>
+                    </div>
+                    <div class="info-faq">
+                        <details class="info-item">
+                            <summary data-i18n="infoAftercareTitulo">Cuidados post-tatuaje</summary>
+                            <div class="info-cuerpo">
+                                <p data-i18n="infoAftercare1">Mantén la zona limpia y seca las primeras horas. Sigue las instrucciones que te demos al salir de la sesión.</p>
+                                <p data-i18n="infoAftercare2">Lava con agua tibia y jabón neutro, seca a toques y aplica solo la crema que te indiquemos.</p>
+                                <p data-i18n="infoAftercare3">Evita sol directo, piscina, sauna y ropa que roce la zona durante la cicatrización.</p>
+                                <p data-i18n="infoAftercare4">Si notas enrojecimiento fuerte, pus o fiebre, escríbenos de inmediato y consulta a un médico.</p>
+                            </div>
+                        </details>
+                        <details class="info-item">
+                            <summary data-i18n="infoDepositoTitulo">Depósito y reserva</summary>
+                            <div class="info-cuerpo">
+                                <p data-i18n="infoDeposito1">Para reservar tu espacio y empezar el diseño pedimos un depósito de $100.000 COP. Se descuenta del total; el saldo se paga el día de la sesión.</p>
+                                <p data-i18n="infoDeposito2">El depósito no es reembolsable. Confirma tu cita por WhatsApp después de coordinar con el estudio.</p>
+                            </div>
+                        </details>
+                        <details class="info-item">
+                            <summary data-i18n="infoCancelacionTitulo">Cancelación y cambios</summary>
+                            <div class="info-cuerpo">
+                                <p data-i18n="infoCancelacion1">Si necesitas cambiar la fecha, avísanos con al menos 24 horas de anticipación para reagendar.</p>
+                                <p data-i18n="infoCancelacion2">Una ausencia sin aviso puede hacer que pierdas el depósito y el espacio en agenda.</p>
+                            </div>
+                        </details>
+                        <details class="info-item">
+                            <summary data-i18n="infoEdadTitulo">Edad y consentimiento</summary>
+                            <div class="info-cuerpo">
+                                <p data-i18n="infoEdad1">Atendemos mayores de 18 años con documento de identidad.</p>
+                                <p data-i18n="infoEdad2">Entre 16 y 17 años solo con acompañante y autorización firmada del tutor legal.</p>
+                            </div>
+                        </details>
+                    </div>
+                    <button class="lapiz lapiz-bloque" type="button" data-editar="info" hidden aria-label="Editar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" data-bloque="contacto">
+            <div class="wrap">
+                <div class="contact revelar">
+                    <div>
+                        <p class="kicker" data-i18n="contacto">Contacto</p>
+                        <a class="contacto-tel" href="tel:+573007835079">+57 300 783 5079</a>
+                        <ul class="socials">
+                            <li><a href="https://www.instagram.com/darklinegallery/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor"/></svg></a></li>
+                            <li><a href="https://www.tiktok.com/@rafaelrodriguezink" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.2 3.2c.4 2.5 1.8 4.2 4.1 4.6v2.6c-1.4 0-2.7-.4-4-1.2v6.5a5.7 5.7 0 1 1-5.7-5.7c.3 0 .6 0 .9.1v2.7a3 3 0 1 0 2.1 2.9V3.2h2.6z"/></svg></a></li>
+                            <li><a href="https://wa.me/573007835079" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2A8.7 8.7 0 0 0 4.6 16.3L3.6 20.4l4.2-1a8.7 8.7 0 1 0 4.2-16.2zm4.9 12.3c-.2.6-1.2 1.1-1.7 1.1-.4.1-.9.2-2.9-.6-2.4-.9-3.9-3.3-4-3.5-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .5.4.2.6.7 2 .7 2.1.1.2 0 .4-.1.5l-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.1 2.3 1.3.3.1.4.1.6-.1l.7-.8c.2-.2.3-.2.6-.1l1.8.8c.2.1.4.2.4.4.1.1 0 .7-.2 1.3z"/></svg></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap" data-i18n="footer">© 2026 Darkline Ink Gallery. Todos los derechos reservados. Desarrollado por Sheidev.</div>
+    </footer>
+    <a class="wa-burbuja" href="https://wa.me/573007835079?text=Hola%2C%20escribo%20desde%20la%20p%C3%A1gina%20de%20Darkline%20Ink%20Gallery.%20Quiero%20informaci%C3%B3n%20para%20tatuarme%20en%20Bogot%C3%A1" target="_blank" rel="noopener" data-i18n-aria="wa" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2A8.7 8.7 0 0 0 4.6 16.3L3.6 20.4l4.2-1a8.7 8.7 0 1 0 4.2-16.2zm4.9 12.3c-.2.6-1.2 1.1-1.7 1.1-.4.1-.9.2-2.9-.6-2.4-.9-3.9-3.3-4-3.5-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .5.4.2.6.7 2 .7 2.1.1.2 0 .4-.1.5l-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.1 2.3 1.3.3.1.4.1.6-.1l.7-.8c.2-.2.3-.2.6-.1l1.8.8c.2.1.4.2.4.4.1.1 0 .7-.2 1.3z"/></svg></a>
+
+    <div class="sheet" id="pago-form" role="dialog" aria-modal="true" aria-labelledby="pago-title">
+        <article>
+            <header>
+                <h3 id="pago-title" data-i18n="pago">Pago directo</h3>
+                <button class="x" type="button" data-close data-i18n-aria="cerrar" aria-label="Cerrar">×</button>
+            </header>
+            <p class="nota" style="margin:8px 0 0" data-i18n="pagoNota">Para un abono o un flash que ya tiene precio. Una pieza a medida se cotiza en la asesoría, no aquí.</p>
+            <p class="nota" id="pago-explica-deposito" data-i18n="reservaTexto">Para reservar tu espacio en la agenda y comenzar a diseñar tu pieza, solicitamos un depósito de $100.000 COP. Este monto se descontará del precio total del tatuaje; el saldo se paga el día de la sesión.</p>
+            <p class="nota" id="pago-explica-nota" data-i18n="reservaNota">El depósito no es reembolsable. Si necesitas cambiar la fecha, avísanos con al menos 24 horas de anticipación para que podamos reagendar tu cita.</p>
+            <p class="nota" id="pago-explica-flash" hidden data-i18n="pagoValorNota">Solo para flash con precio acordado. Los personalizados se cotizan después de la asesoría.</p>
+            <form id="form-pago">
+                <div class="fields">
+                    <label><span data-i18n="concepto">Concepto</span><select name="concepto" id="pago-concepto"><option value="deposito" data-i18n="pagoAbono">Abono para reservar cita</option><option value="flash" data-i18n="flashFijo">Flash con precio fijo</option></select></label>
+                    <label><span data-i18n="tuNombre">Tu nombre</span><input name="nombre" required maxlength="80"></label>
+                    <label><span data-i18n="pagoSolicitudId">Nº de solicitud (si ya la tienes)</span><input name="solicitud_id" inputmode="numeric" maxlength="10" data-i18n-ph="pagoSolicitudPh" placeholder="Opcional"></label>
+                    <label id="pago-valor-campo"><span data-i18n="valor">Valor acordado</span><input name="valor" inputmode="numeric" placeholder="$"></label>
+                </div>
+                <p class="nota" id="pago-form-error" hidden></p>
+                <button class="btn full" type="submit" data-i18n="pagarPse">Pagar con PSE</button>
+            </form>
+            <p class="sent" id="pago-sent"></p>
+        </article>
+    </div>
+    <div class="sheet" id="whatsapp" role="dialog" aria-modal="true" aria-labelledby="wa-title">
+        <article>
+            <header>
+                <h3 id="wa-title">WhatsApp</h3>
+                <button class="x" type="button" data-close data-i18n-aria="cerrar" aria-label="Cerrar">×</button>
+            </header>
+            <p class="sent is-on"><strong data-i18n="waMensaje">Hola, escribo desde la página de Darkline Ink Gallery. Quiero información para tatuarme en Bogotá.</strong></p>
+        </article>
+    </div>
+    <div class="sheet" id="video" role="dialog" aria-modal="true" aria-labelledby="video-title">
+        <article>
+            <header>
+                <h3 id="video-title" data-i18n="video">Video</h3>
+                <button class="x" type="button" data-close data-i18n-aria="cerrar" aria-label="Cerrar">×</button>
+            </header>
+        </article>
+    </div>
+    <div class="sheet" id="redes" role="dialog" aria-modal="true" aria-labelledby="redes-title">
+        <article>
+            <header>
+                <h3 id="redes-title" data-i18n="redes">Redes</h3>
+                <button class="x" type="button" data-close data-i18n-aria="cerrar" aria-label="Cerrar">×</button>
+            </header>
+            <p class="nota"><span data-i18n="redesIg">Instagram abre</span> <a href="https://www.instagram.com/darklinegallery/" target="_blank" rel="noopener">darklinegallery</a>. <span data-i18n="redesTt">TikTok abre</span> <a href="https://www.tiktok.com/@rafaelrodriguezink" target="_blank" rel="noopener">@rafaelrodriguezink</a>.</p>
+        </article>
+    </div>
+    <div class="sheet" id="ampliar" role="dialog" aria-modal="true" aria-labelledby="ampliar-title">
+        <h2 id="ampliar-title" class="sr" data-i18n="verGrande">Foto ampliada</h2>
+        <button class="x" type="button" data-close data-i18n-aria="cerrar" aria-label="Cerrar">×</button>
+        <div class="ampliar-carril">
+            <button class="galeria-paso galeria-atras ampliar-atras" id="ampliar-atras" type="button" data-i18n-aria="anterior" aria-label="Anterior" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="ampliar-marco">
+                <img id="ampliar-img" alt="">
+            </div>
+            <button class="galeria-paso galeria-sigue ampliar-sigue" id="ampliar-sigue" type="button" data-i18n-aria="siguiente" aria-label="Siguiente" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+        </div>
+    </div>
+    <div class="sheet" id="artista-pagina" role="dialog" aria-modal="true" aria-labelledby="artista-pagina-title">
+        <article>
+            <header>
+                <h3 id="artista-pagina-title" data-i18n="agregarArtista">Agregar artista</h3>
+                <button class="x" type="button" data-close data-i18n-aria="cerrar" aria-label="Cerrar">×</button>
+            </header>
+            <form id="form-artista-pagina" class="fields">
+                <label><span data-i18n="artistaNombre">Nombre</span><input name="nombre" required maxlength="80"></label>
+                <label><span data-i18n="artistaEstilo">Estilo</span><input name="estilo" maxlength="160"></label>
+                <label><span data-i18n="artistaBio">Descripción</span><textarea name="bio" maxlength="2000"></textarea></label>
+                <label><span data-i18n="fotoTatuaje">Foto</span><input name="foto" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"></label>
+                <p class="nota" data-i18n="formatosFoto">JPG, PNG, WebP o HEIC. Hasta 6 MB.</p>
+                <img id="artista-pagina-vista" alt="" hidden>
+                <p class="nota" id="artista-pagina-error" hidden></p>
+                <button class="btn" type="submit" data-i18n="guardarArtista">Guardar artista</button>
+            </form>
+        </article>
+    </div>
+    <div id="recorte" class="recorte" hidden>
+        <div class="recorte-caja" role="dialog" aria-modal="true" aria-labelledby="recorte-titulo">
+            <h3 id="recorte-titulo" data-i18n="recortarTitulo">Recortar foto</h3>
+            <div class="recorte-marco" id="recorte-marco"><img id="recorte-img" alt=""></div>
+            <label class="recorte-zoom"><span data-i18n="zoomFoto">Zoom</span><input id="recorte-zoom" type="range" min="1" max="3" step="0.01" value="1"></label>
+            <div class="acciones">
+                <button type="button" class="btn sec" id="recorte-centrar" data-i18n="centrarFoto">Centrar</button>
+                <button type="button" class="btn" id="recorte-usar" data-i18n="usarRecorte">Guardar</button>
+                <button type="button" class="btn sec" id="recorte-cancelar" data-i18n="cancelar">Cancelar</button>
+            </div>
+        </div>
+    </div>
+    <div class="sheet" id="viaje-pagina" role="dialog" aria-modal="true" aria-labelledby="viaje-pagina-title">
+        <article>
+            <header>
+                <h3 id="viaje-pagina-title" data-i18n="agregarViaje">Agregar viaje</h3>
+                <button class="x" type="button" data-close data-i18n-aria="cerrar" aria-label="Cerrar">×</button>
+            </header>
+            <form id="form-viaje-pagina" class="fields">
+                <label><span data-i18n="viajeCiudad">Ciudad</span><input name="ciudad" required maxlength="80"></label>
+                <label><span data-i18n="viajePais">País</span><select name="pais" required></select></label>
+                <label><span data-i18n="viajeDia">Día</span><input name="fecha" type="date" required></label>
+                <label class="viaje-rango"><input type="checkbox" name="rango"><span data-i18n="viajeRango">De este día a otro</span></label>
+                <label id="viaje-pagina-hasta" hidden><span data-i18n="viajeHasta">Hasta</span><input name="fecha_fin" type="date"></label>
+                <label><span data-i18n="viajeDetalle">Detalle</span><input name="detalle" maxlength="240"></label>
+                <p class="nota" id="viaje-pagina-error" hidden></p>
+                <button class="btn" type="submit" data-i18n="guardarViaje">Guardar viaje</button>
+            </form>
+        </article>
+    </div>
+    <div class="sheet" id="estudio-pagina" role="dialog" aria-modal="true" aria-labelledby="estudio-pagina-title">
+        <article>
+            <header>
+                <h3 id="estudio-pagina-title" data-i18n="agregarEstudio">Agregar foto</h3>
+                <button class="x" type="button" data-close data-i18n-aria="cerrar" aria-label="Cerrar">×</button>
+            </header>
+            <form id="form-estudio-pagina" class="fields">
+                <label><span data-i18n="estudioNombre">Nombre</span><input name="titulo" required maxlength="80"></label>
+                <label><span data-i18n="estudioDetalle">Descripción</span><input name="detalle" maxlength="160"></label>
+                <label><span data-i18n="fotoTatuaje">Foto</span><input name="foto" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"></label>
+                <p class="nota" data-i18n="formatosFoto">JPG, PNG, WebP o HEIC. Hasta 6 MB.</p>
+                <div class="foto-preview-estudio" id="estudio-pagina-preview" hidden>
+                    <img id="estudio-pagina-vista" class="vista-foto-estudio" alt="">
+                    <button class="lapiz lapiz-foto" id="estudio-pagina-recorte" type="button" data-i18n-aria="recortarTitulo" aria-label="Recortar foto">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                    </button>
+                </div>
+                <p class="nota" id="estudio-pagina-error" hidden></p>
+                <button class="btn" type="submit" data-i18n="guardarEstudio">Guardar foto</button>
+            </form>
+        </article>
+    </div>
+    <div class="sheet" id="tatuaje" role="dialog" aria-modal="true" aria-labelledby="tatuaje-title">
+        <article>
+            <header>
+                <h3 id="tatuaje-title" data-i18n="agregarTatuaje">Agregar tatuaje</h3>
+                <button class="x" type="button" data-close data-i18n-aria="cerrar" aria-label="Cerrar">×</button>
+            </header>
+            <form id="form-tatuaje" class="fields">
+                <p class="nota" id="tatuaje-de"></p>
+                <label><span data-i18n="tatuajeArtista">Artista</span>
+                    <select name="artista_id" id="tatuaje-artista" required>
+                        <option value="" disabled selected data-i18n="tatuajeArtistaPh">Elige un artista</option>
+                    </select>
+                </label>
+                <label><span data-i18n="fotoTatuaje">Foto</span><input name="foto" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"></label>
+                <p class="nota" data-i18n="formatosFoto">JPG, PNG, WebP o HEIC. Hasta 6 MB.</p>
+                <div class="foto-preview-trabajo" id="tatuaje-preview" hidden>
+                    <img id="tatuaje-vista" class="vista-foto-trabajo" alt="">
+                    <button class="lapiz lapiz-foto" id="tatuaje-recorte" type="button" data-i18n-aria="recortarTitulo" aria-label="Recortar foto">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                    </button>
+                </div>
+                <p class="nota" id="tatuaje-error" hidden></p>
+                <button class="btn" type="submit" data-i18n="guardarTatuaje">Guardar tatuaje</button>
+            </form>
+        </article>
+    </div>
+    <div class="sheet" id="sesion" role="dialog" aria-modal="true" aria-labelledby="sesion-title">
+        <article>
+            <header>
+                <h3 id="sesion-title" data-i18n="sesionTitle">Iniciar sesión</h3>
+                <button class="x" type="button" data-close data-i18n-aria="cerrar" aria-label="Cerrar">×</button>
+            </header>
+            <div id="sesion-entrar">
+                <p class="nota" style="margin:8px 0 0" data-i18n="sesionP">Acceso administrador.</p>
+                <form id="form-sesion" method="post" action="#sesion">
+                    <div class="fields">
+                        <label><span data-i18n="correo">Correo</span><input name="correo" type="email" required autocomplete="username"></label>
+                        <label><span data-i18n="clave">Contraseña</span><span class="clave-campo"><input name="clave" type="password" required autocomplete="current-password"><button class="ojo" type="button" aria-pressed="false" aria-label="Mostrar contraseña"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="ojo-abierto"><path d="M8 13 L6 8.2 M12.2 11.2 L11.2 6.2 M16 10.4 L16 5.2 M19.8 11.2 L20.8 6.2 M24 13 L26 8.2"/><path d="M4 18c2.6-5 6.2-7.5 12-7.5S25.4 13 28 18c-2.6 5-6.2 7.5-12 7.5S6.6 23 4 18z"/><circle cx="16" cy="18" r="2.2" fill="currentColor" stroke="none"/></g><g class="ojo-cerrado"><path d="M4 15.6 Q16 20.4 28 15.6"/><path d="M8.4 17 L6.2 21.8 M12.2 17.8 L10.8 22.6 M16 18.2 L16 23.2 M19.8 17.8 L21.2 22.6 M23.6 17 L25.8 21.8"/></g></svg></button></span></label>
+                    </div>
+                    <p class="nota" id="sesion-error" data-i18n="sesionMal" hidden>Correo o contraseña incorrectos</p>
+                    <button class="btn sec full" type="submit" data-i18n="entrar">Entrar</button>
+                </form>
+                <button class="texto-btn" id="olvido-abrir" type="button" data-i18n="olvido">Olvidé mi contraseña</button>
+            </div>
+            <div id="sesion-olvido" hidden>
+                <p class="nota" id="olvido-nota" style="margin:8px 0 0" data-i18n="olvidoP">Si el correo es el del administrador, llega un código. Dura 15 minutos y sirve una vez.</p>
+                <form id="form-olvido" method="post" action="#sesion">
+                    <div class="fields">
+                        <label><span data-i18n="correo">Correo</span><input name="correo" type="email" required autocomplete="username"></label>
+                    </div>
+                    <p class="nota" id="olvido-error" hidden></p>
+                    <button class="btn sec full" type="submit" data-i18n="enviarCodigo">Enviar código</button>
+                </form>
+                <form id="form-restablecer" method="post" action="#sesion" novalidate hidden>
+                    <div class="fields">
+                        <label><span data-i18n="olvidoCodigo">Código</span><input name="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label>
+                        <label><span data-i18n="claveNueva">Contraseña nueva</span><span class="clave-campo"><input name="nueva" type="password" required maxlength="200" autocomplete="new-password"><button class="ojo" type="button" aria-pressed="false" aria-label="Mostrar contraseña"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="ojo-abierto"><path d="M8 13 L6 8.2 M12.2 11.2 L11.2 6.2 M16 10.4 L16 5.2 M19.8 11.2 L20.8 6.2 M24 13 L26 8.2"/><path d="M4 18c2.6-5 6.2-7.5 12-7.5S25.4 13 28 18c-2.6 5-6.2 7.5-12 7.5S6.6 23 4 18z"/><circle cx="16" cy="18" r="2.2" fill="currentColor" stroke="none"/></g><g class="ojo-cerrado"><path d="M4 15.6 Q16 20.4 28 15.6"/><path d="M8.4 17 L6.2 21.8 M12.2 17.8 L10.8 22.6 M16 18.2 L16 23.2 M19.8 17.8 L21.2 22.6 M23.6 17 L25.8 21.8"/></g></svg></button></span></label>
+                        <label><span data-i18n="claveNueva2">Repetir contraseña nueva</span><span class="clave-campo"><input name="nueva2" type="password" required maxlength="200" autocomplete="new-password"><button class="ojo" type="button" aria-pressed="false" aria-label="Mostrar contraseña"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="ojo-abierto"><path d="M8 13 L6 8.2 M12.2 11.2 L11.2 6.2 M16 10.4 L16 5.2 M19.8 11.2 L20.8 6.2 M24 13 L26 8.2"/><path d="M4 18c2.6-5 6.2-7.5 12-7.5S25.4 13 28 18c-2.6 5-6.2 7.5-12 7.5S6.6 23 4 18z"/><circle cx="16" cy="18" r="2.2" fill="currentColor" stroke="none"/></g><g class="ojo-cerrado"><path d="M4 15.6 Q16 20.4 28 15.6"/><path d="M8.4 17 L6.2 21.8 M12.2 17.8 L10.8 22.6 M16 18.2 L16 23.2 M19.8 17.8 L21.2 22.6 M23.6 17 L25.8 21.8"/></g></svg></button></span></label>
+                        <ul class="clave-reglas" id="olvido-reglas">
+                            <li data-regla="larga"><span class="marca" aria-hidden="true">×</span><span data-i18n="reglaLarga">Mínimo 8 caracteres</span></li>
+                            <li data-regla="mayus"><span class="marca" aria-hidden="true">×</span><span data-i18n="reglaMayus">Una letra mayúscula</span></li>
+                            <li data-regla="minus"><span class="marca" aria-hidden="true">×</span><span data-i18n="reglaMinus">Una letra minúscula</span></li>
+                            <li data-regla="numero"><span class="marca" aria-hidden="true">×</span><span data-i18n="reglaNumero">Un número</span></li>
+                            <li data-regla="simbolo"><span class="marca" aria-hidden="true">×</span><span data-i18n="reglaSimbolo">Un símbolo</span></li>
+                            <li data-regla="coincide"><span class="marca" aria-hidden="true">×</span><span data-i18n="reglaCoincide">Las dos contraseñas nuevas coinciden</span></li>
+                        </ul>
+                    </div>
+                    <p class="nota" id="restablecer-error" hidden></p>
+                    <button class="btn sec full" type="submit" data-i18n="olvidoGuardar">Guardar contraseña</button>
+                </form>
+                <button class="texto-btn" id="olvido-volver" type="button" data-i18n="olvidoVolver">Volver a iniciar sesión</button>
+            </div>
+            <div id="sesion-activa" hidden>
+                <form id="form-clave" method="post" action="#sesion" novalidate>
+                    <div class="fields">
+                        <label><span data-i18n="claveActual">Contraseña actual</span><span class="clave-campo"><input name="actual" type="password" required autocomplete="current-password"><button class="ojo" type="button" aria-pressed="false" aria-label="Mostrar contraseña"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="ojo-abierto"><path d="M8 13 L6 8.2 M12.2 11.2 L11.2 6.2 M16 10.4 L16 5.2 M19.8 11.2 L20.8 6.2 M24 13 L26 8.2"/><path d="M4 18c2.6-5 6.2-7.5 12-7.5S25.4 13 28 18c-2.6 5-6.2 7.5-12 7.5S6.6 23 4 18z"/><circle cx="16" cy="18" r="2.2" fill="currentColor" stroke="none"/></g><g class="ojo-cerrado"><path d="M4 15.6 Q16 20.4 28 15.6"/><path d="M8.4 17 L6.2 21.8 M12.2 17.8 L10.8 22.6 M16 18.2 L16 23.2 M19.8 17.8 L21.2 22.6 M23.6 17 L25.8 21.8"/></g></svg></button></span></label>
+                        <label><span data-i18n="claveNueva">Contraseña nueva</span><span class="clave-campo"><input name="nueva" type="password" required maxlength="200" autocomplete="new-password"><button class="ojo" type="button" aria-pressed="false" aria-label="Mostrar contraseña"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="ojo-abierto"><path d="M8 13 L6 8.2 M12.2 11.2 L11.2 6.2 M16 10.4 L16 5.2 M19.8 11.2 L20.8 6.2 M24 13 L26 8.2"/><path d="M4 18c2.6-5 6.2-7.5 12-7.5S25.4 13 28 18c-2.6 5-6.2 7.5-12 7.5S6.6 23 4 18z"/><circle cx="16" cy="18" r="2.2" fill="currentColor" stroke="none"/></g><g class="ojo-cerrado"><path d="M4 15.6 Q16 20.4 28 15.6"/><path d="M8.4 17 L6.2 21.8 M12.2 17.8 L10.8 22.6 M16 18.2 L16 23.2 M19.8 17.8 L21.2 22.6 M23.6 17 L25.8 21.8"/></g></svg></button></span></label>
+                        <label><span data-i18n="claveNueva2">Repetir contraseña nueva</span><span class="clave-campo"><input name="nueva2" type="password" required maxlength="200" autocomplete="new-password"><button class="ojo" type="button" aria-pressed="false" aria-label="Mostrar contraseña"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="ojo-abierto"><path d="M8 13 L6 8.2 M12.2 11.2 L11.2 6.2 M16 10.4 L16 5.2 M19.8 11.2 L20.8 6.2 M24 13 L26 8.2"/><path d="M4 18c2.6-5 6.2-7.5 12-7.5S25.4 13 28 18c-2.6 5-6.2 7.5-12 7.5S6.6 23 4 18z"/><circle cx="16" cy="18" r="2.2" fill="currentColor" stroke="none"/></g><g class="ojo-cerrado"><path d="M4 15.6 Q16 20.4 28 15.6"/><path d="M8.4 17 L6.2 21.8 M12.2 17.8 L10.8 22.6 M16 18.2 L16 23.2 M19.8 17.8 L21.2 22.6 M23.6 17 L25.8 21.8"/></g></svg></button></span></label>
+                        <ul class="clave-reglas" id="clave-reglas">
+                            <li data-regla="larga"><span class="marca" aria-hidden="true">×</span><span data-i18n="reglaLarga">Mínimo 8 caracteres</span></li>
+                            <li data-regla="mayus"><span class="marca" aria-hidden="true">×</span><span data-i18n="reglaMayus">Una letra mayúscula</span></li>
+                            <li data-regla="minus"><span class="marca" aria-hidden="true">×</span><span data-i18n="reglaMinus">Una letra minúscula</span></li>
+                            <li data-regla="numero"><span class="marca" aria-hidden="true">×</span><span data-i18n="reglaNumero">Un número</span></li>
+                            <li data-regla="simbolo"><span class="marca" aria-hidden="true">×</span><span data-i18n="reglaSimbolo">Un símbolo</span></li>
+                            <li data-regla="distinta"><span class="marca" aria-hidden="true">×</span><span data-i18n="reglaDistinta">Distinta de la contraseña actual</span></li>
+                            <li data-regla="coincide"><span class="marca" aria-hidden="true">×</span><span data-i18n="reglaCoincide">Las dos contraseñas nuevas coinciden</span></li>
+                        </ul>
+                    </div>
+                    <p class="nota" id="clave-error" hidden></p>
+                    <button class="btn sec full" type="submit" data-i18n="cambiarClave">Cambiar contraseña</button>
+                </form>
+            </div>
+        </article>
+    </div>
+    <div class="aviso" id="clave-aviso" role="status" hidden>
+        <p></p>
+    </div>
+
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+        <symbol id="dagger" viewBox="0 0 200 260"><path d="M100 16 L116 148 L100 160 L84 148 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M62 150 H138" stroke="currentColor" stroke-width="3"/><path d="M92 158 H108 V214 H92 Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="100" cy="226" r="10" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+        <symbol id="snake" viewBox="0 0 200 260"><path d="M48 58 C110 20 150 70 132 108 C114 146 60 132 78 176 C96 220 150 206 154 236" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="46" cy="60" r="7" fill="currentColor"/><path d="M40 56 H32 M40 64 H30" stroke="currentColor" stroke-width="3"/></symbol>
+        <symbol id="snake-shade" viewBox="0 0 200 260"><path d="M48 58 C110 20 150 70 132 108 C114 146 60 132 78 176 C96 220 150 206 154 236" fill="none" stroke="currentColor" stroke-width="3"/><path d="M62 64 C112 36 138 74 124 106 C108 142 72 134 86 172 C98 206 138 198 142 226" fill="none" stroke="currentColor" stroke-width="1"/><path d="M70 78 C108 58 126 84 116 108" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="46" cy="60" r="7" fill="currentColor"/></symbol>
+        <symbol id="rose" viewBox="0 0 200 260"><circle cx="100" cy="92" r="18" fill="none" stroke="currentColor" stroke-width="3"/><path d="M82 92 C70 60 110 48 118 78 C140 70 148 110 120 112 C130 140 80 142 86 112 C60 120 58 80 82 92" fill="none" stroke="currentColor" stroke-width="3"/><path d="M100 128 C100 170 80 190 70 230" fill="none" stroke="currentColor" stroke-width="3"/><path d="M98 160 C70 150 60 170 78 176" fill="none" stroke="currentColor" stroke-width="3"/><path d="M102 190 C130 180 140 200 122 208" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+        <symbol id="eye" viewBox="0 0 200 260"><path d="M28 130 C70 78 130 78 172 130 C130 182 70 182 28 130 Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="100" cy="130" r="24" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="100" cy="130" r="8" fill="currentColor"/></symbol>
+        <symbol id="moth" viewBox="0 0 200 260"><path d="M100 70 C60 40 20 80 40 130 C55 170 90 150 100 150 C110 150 145 170 160 130 C180 80 140 40 100 70 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M100 78 V200" stroke="currentColor" stroke-width="3"/><circle cx="86" cy="110" r="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="114" cy="110" r="8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M92 64 L80 30 M108 64 L120 30" stroke="currentColor" stroke-width="3"/></symbol>
+        <symbol id="key" viewBox="0 0 200 260"><circle cx="78" cy="78" r="28" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="78" cy="78" r="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M100 96 L150 176 H132 L124 164 H108 L100 176 H84" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+    </svg>
+    <script src="confirma.js?v=1"></script>
+    <script src="paises.js?v=3"></script>
+    <script src="pagina.js?v=19"></script>
+</body>
+</html>

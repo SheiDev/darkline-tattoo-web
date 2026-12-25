@@ -1,0 +1,5 @@
+packages:
+  - client
+allowBuilds:
+  bcrypt: true
+  esbuild: true
