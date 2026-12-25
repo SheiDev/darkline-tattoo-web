@@ -7,13 +7,13 @@ const { execFileSync } = require("node:child_process");
 
 test("Una imagen guardada permanece disponible en otro proceso", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "darkline-imagen-qa-"));
-  const env = { ...process.env, UPLOADS_DIR: dir };
+  const env = { ...process.env, IMAGE_STORAGE: "local", UPLOADS_DIR: dir };
   const modulo = path.resolve(__dirname, "../src/archivos.js");
   const bytes = Buffer.from("imagen de prueba");
   let archivo;
   try {
     const ruta = execFileSync(process.execPath, ["-e",
-      "const m=require(process.argv[1]);process.stdout.write(m.guardarImagen(Buffer.from('imagen de prueba'),'png'))", modulo
+      "const m=require(process.argv[1]);m.guardarImagen(Buffer.from('imagen de prueba'),'png').then(r=>process.stdout.write(r)).catch(e=>{console.error(e);process.exitCode=1})", modulo
     ], { env, encoding: "utf8" });
     assert.match(ruta, /^uploads\/[a-f0-9]{32}\.png$/);
     archivo = path.join(dir, path.basename(ruta));

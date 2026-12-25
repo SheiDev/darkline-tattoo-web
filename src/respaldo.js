@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const { getPool } = require("./db");
 const { root } = require("./env");
-const { dirUploads } = require("./archivos");
+const { dirUploads, imagenesEnPostgres, leerImagen, guardarArchivoImagen } = require("./archivos");
 
 const VERSION = 1;
 const TABLAS = [
@@ -70,7 +70,7 @@ function columnasInsertables(permitidas, fila) {
   return Object.keys(fila).filter((col) => permitidas.has(col) && IDENT.test(col));
 }
 
-function leerArchivosReferenciados(filas) {
+async function leerArchivosReferenciados(filas) {
   const vistos = new Set();
   const archivos = {};
   const uploads = dirUploads();
@@ -110,7 +110,7 @@ async function exportarRespaldo() {
     version: VERSION,
     creado: new Date().toISOString(),
     tablas,
-    archivos: leerArchivosReferenciados(tablas)
+    archivos: await leerArchivosReferenciados(tablas)
   };
   const texto = JSON.stringify(cuerpo);
   const marca = cuerpo.creado.replace(/[:.]/g, "-");
@@ -206,6 +206,16 @@ async function restaurarRespaldo(datos) {
       } catch (_) {}
     }
 
+    if (imagenesEnPostgres()) {
+      const archivos = cuerpo.archivos && typeof cuerpo.archivos === "object" ? cuerpo.archivos : {};
+      for (const [clave, b64] of Object.entries(archivos)) {
+        const nombre = nombreImagenPublica(clave.startsWith("uploads/") ? clave.slice(8) : "");
+        if (!nombre) continue;
+        const crudo = Buffer.from(String(b64 || ""), "base64");
+        if (!imagenCoincidente(nombre, crudo)) continue;
+        await guardarArchivoImagen(nombre, crudo, client);
+      }
+    }
     await client.query("COMMIT");
   } catch (error) {
     try { await client.query("ROLLBACK"); } catch (_) {}

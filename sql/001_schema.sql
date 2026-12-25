@@ -208,3 +208,8 @@ ALTER TABLE pago_wompi ADD COLUMN IF NOT EXISTS nombre TEXT NOT NULL DEFAULT '';
 ALTER TABLE pago_wompi ADD COLUMN IF NOT EXISTS creado TIMESTAMPTZ NOT NULL DEFAULT NOW();
 CREATE INDEX IF NOT EXISTS pago_wompi_referencia_idx ON pago_wompi (referencia);
 CREATE INDEX IF NOT EXISTS pago_wompi_actualizado_idx ON pago_wompi (actualizado DESC);
+CREATE TABLE IF NOT EXISTS imagenes_subidas (
+  nombre TEXT PRIMARY KEY,
+  contenido BYTEA NOT NULL,
+  creado TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

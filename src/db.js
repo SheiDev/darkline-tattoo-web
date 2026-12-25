@@ -4,7 +4,7 @@ const path = require("path");
 const bcrypt = require("bcrypt");
 const { Pool } = require("pg");
 const { root } = require("./env");
-const { dirUploads } = require("./archivos");
+const { borrarImagen } = require("./archivos");
 const { textoSolicitud, diaTentativo, horaTentativa } = require("./datos-solicitud");
 
 let pool;
@@ -321,7 +321,7 @@ async function crearArtista(body, guardarFoto) {
   const estilo = parIdioma(body, "estilo", 160);
   const bio = parIdioma(body, "bio", 2000);
   if (!nombre) throw fallo("falta");
-  const foto = body.foto ? guardarFoto(body.foto) : "";
+  const foto = body.foto ? await guardarFoto(body.foto) : "";
   const db = getPool();
   const base = slugArtista(nombre);
   let slug = base;
@@ -340,7 +340,7 @@ async function crearArtista(body, guardarFoto) {
     return { id: row.rows[0].id };
   } catch (err) {
     if (foto.startsWith("uploads/")) {
-      fs.rmSync(path.join(dirUploads(), path.basename(foto)), { force: true });
+      await borrarImagen(foto);
     }
     if (err && err.code === "23505") throw fallo("repetido");
     throw err;
@@ -365,7 +365,7 @@ async function actualizarArtista(id, body, guardarFoto) {
   let foto = previo.foto || "";
   let reemplazo = "";
   if (body.foto) {
-    reemplazo = guardarFoto(body.foto);
+    reemplazo = await guardarFoto(body.foto);
     foto = reemplazo;
   }
   const estilo = guardarPar(body, "estilo", 160, previo);
@@ -395,7 +395,7 @@ async function crearEstudioFoto(body, guardarFoto) {
   const titulo = parIdioma(body, "titulo", 80);
   const detalle = parIdioma(body, "detalle", 160);
   if ((!titulo.es && !titulo.en) || !body.foto) throw fallo("falta");
-  const foto = guardarFoto(body.foto);
+  const foto = await guardarFoto(body.foto);
   const db = getPool();
   const row = await db.query(
     `INSERT INTO estudio_fotos (titulo_es, titulo_en, detalle_es, detalle_en, foto, orden)
@@ -425,7 +425,7 @@ async function actualizarEstudioFoto(id, body, guardarFoto) {
   let foto = previo.foto || "";
   let reemplazo = "";
   if (body.foto) {
-    reemplazo = guardarFoto(body.foto);
+    reemplazo = await guardarFoto(body.foto);
     foto = reemplazo;
   }
   await db.query(
@@ -1072,7 +1072,7 @@ function fotoAjuste(valor) {
 
 async function guardarHeroFoto(fotoDataUrl, guardarFoto) {
   if (!fotoDataUrl) throw fallo("falta");
-  const foto = guardarFoto(fotoDataUrl);
+  const foto = await guardarFoto(fotoDataUrl);
   const db = getPool();
   const previo = await db.query("SELECT valor FROM ajustes WHERE clave = 'hero_foto'");
   await db.query(
@@ -1210,7 +1210,7 @@ async function crearVideo(body, guardarFoto) {
   const url = urlPublica(body.url);
   if (!titulo.es && !titulo.en) throw fallo("falta");
   const db = getPool();
-  const portada = body.portada && guardarFoto ? guardarFoto(body.portada) : "";
+  const portada = body.portada && guardarFoto ? await guardarFoto(body.portada) : "";
   try {
     const row = await db.query(
       `INSERT INTO videos (titulo, detalle, titulo_es, titulo_en, detalle_es, detalle_en, url, portada, orden)
@@ -1219,7 +1219,7 @@ async function crearVideo(body, guardarFoto) {
     );
     return { id: row.rows[0].id, portada };
   } catch (error) {
-    if (portada.startsWith("uploads/")) fs.rmSync(path.join(dirUploads(), path.basename(portada)), { force: true });
+    if (portada.startsWith("uploads/")) await borrarImagen(portada);
     throw error;
   }
 }
@@ -1244,7 +1244,7 @@ async function actualizarVideo(id, body, guardarFoto) {
   let portada = previo.portada || "";
   let reemplazo = "";
   if (body.portada && guardarFoto) {
-    reemplazo = guardarFoto(body.portada);
+    reemplazo = await guardarFoto(body.portada);
     portada = reemplazo;
   } else if (body.quitar_portada === true) {
     portada = "";
@@ -1257,7 +1257,7 @@ async function actualizarVideo(id, body, guardarFoto) {
       [titulo.es || titulo.en, detalle.es || detalle.en, titulo.es, titulo.en, detalle.es, detalle.en, url, portada, Number(id)]
     );
   } catch (error) {
-    if (reemplazo.startsWith("uploads/")) fs.rmSync(path.join(dirUploads(), path.basename(reemplazo)), { force: true });
+    if (reemplazo.startsWith("uploads/")) await borrarImagen(reemplazo);
     throw error;
   }
   const fotoAnterior = reemplazo
@@ -1377,9 +1377,9 @@ async function borrarViaje(id) {
   }
 }
 
-function quitarArchivoSubido(foto) {
+async function quitarArchivoSubido(foto) {
   if (String(foto || "").startsWith("uploads/")) {
-    fs.rmSync(path.join(dirUploads(), path.basename(foto)), { force: true });
+    await borrarImagen(foto);
   }
 }
 
@@ -1401,7 +1401,7 @@ async function crearSeccion(body, guardarFoto) {
   const guardadas = [];
   try {
     for (let i = 0; i < fotos.length; i += 1) {
-      const ruta = guardarFoto(fotos[i].foto);
+      const ruta = await guardarFoto(fotos[i].foto);
       guardadas.push(ruta);
       const tituloFoto = parIdioma(fotos[i], "titulo", 80);
       const detalleFoto = parIdioma(fotos[i], "detalle", 160);
@@ -1413,7 +1413,7 @@ async function crearSeccion(body, guardarFoto) {
     }
   } catch (error) {
     await db.query("DELETE FROM secciones WHERE id = $1", [id]);
-    guardadas.forEach(quitarArchivoSubido);
+    for (const foto of guardadas) await quitarArchivoSubido(foto);
     throw error;
   }
   return { id };
@@ -1431,7 +1431,7 @@ async function agregarFotoSeccion(id, body, guardarFoto) {
   }
   const cuenta = await db.query("SELECT COUNT(*)::int AS n FROM seccion_fotos WHERE seccion_id = $1", [Number(id)]);
   if (cuenta.rows[0].n >= 6) throw fallo("foto");
-  const ruta = guardarFoto(body.foto);
+  const ruta = await guardarFoto(body.foto);
   const titulo = parIdioma(body, "titulo", 80);
   const detalle = parIdioma(body, "detalle", 160);
   await db.query(
@@ -1521,7 +1521,7 @@ async function crearTrabajo(body, guardarFoto) {
   const titulo = parIdioma(body, "titulo", 80);
   const detalle = parIdioma(body, "detalle", 160);
   if (!body.foto) throw fallo("falta");
-  const foto = guardarFoto(body.foto);
+  const foto = await guardarFoto(body.foto);
   const db = getPool();
   let artistaId = null;
   if (body.artista_id != null && String(body.artista_id).trim() !== "") {
@@ -1542,7 +1542,7 @@ async function crearTrabajo(body, guardarFoto) {
     return { id: row.rows[0].id, foto };
   } catch (err) {
     if (foto.startsWith("uploads/")) {
-      fs.rmSync(path.join(dirUploads(), path.basename(foto)), { force: true });
+      await borrarImagen(foto);
     }
     if (err && err.code === "23505") throw fallo("repetido");
     throw err;
@@ -1579,7 +1579,7 @@ async function actualizarTrabajo(id, body, guardarFoto) {
   let foto = previo.foto || "";
   let reemplazo = "";
   if (body.foto) {
-    reemplazo = guardarFoto(body.foto);
+    reemplazo = await guardarFoto(body.foto);
     foto = reemplazo;
   }
   try {
@@ -1591,7 +1591,7 @@ async function actualizarTrabajo(id, body, guardarFoto) {
     );
   } catch (err) {
     if (reemplazo.startsWith("uploads/")) {
-      fs.rmSync(path.join(dirUploads(), path.basename(reemplazo)), { force: true });
+      await borrarImagen(reemplazo);
     }
     if (err && err.code === "23505") throw fallo("repetido");
     throw err;

@@ -71,12 +71,13 @@ Opcional:
 
 - El panel admin está en `/panel.html` (sesión con el correo del `.env`).
 - Sin claves Wompi, el botón de pago avisa que todavía no está conectado.
-- Los uploads viven en `preview/web/uploads/` y no deben versionarse si pesan mucho.
+- En desarrollo, los uploads se guardan por defecto en `preview/web/uploads/`.
 
 ## Despliegue
 
 - Instala el workspace con `pnpm install --frozen-lockfile` y compila con `pnpm client:build`.
 - Inicia con `pnpm start`. Configura `DATABASE_URL`, `ADMIN_EMAIL` y `ADMIN_PASSWORD` en el entorno del servicio.
-- Configura `UPLOADS_DIR` con la ruta absoluta de un disco persistente y copia allí las imágenes existentes de `preview/web/uploads` si vas a conservarlas.
+- Para guardar las imágenes en PostgreSQL, configura `IMAGE_STORAGE=postgres` en el servicio. El esquema crea `imagenes_subidas` al iniciar. Las nuevas imágenes se guardan en la base de datos y consumen espacio de su volumen.
+- Sin `IMAGE_STORAGE=postgres`, se usa la carpeta local o la indicada por `UPLOADS_DIR`. Las fotos locales existentes no se importan automáticamente. Puedes volver a subirlas desde el panel o restaurar un respaldo que incluya sus archivos.
 - Usa `/health` como comprobación de disponibilidad. Devuelve 503 si PostgreSQL no está disponible.
 - Configura `PUBLIC_URL`, SMTP y Wompi si vas a usar pagos o recuperación por correo. Verifica esos servicios con sus cuentas reales antes de publicar.

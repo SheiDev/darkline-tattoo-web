@@ -5,7 +5,7 @@ const path = require("path");
 const { spawnSync } = require("child_process");
 const express = require("express");
 const { loadEnv, root, FALLO_POSTGRES } = require("./env");
-const { dirUploads, guardarImagen } = require("./archivos");
+const { guardarImagen, leerImagen, borrarImagen } = require("./archivos");
 const {
   getPool,
   ensureSchema,
@@ -64,7 +64,7 @@ const {
 } = require("./db");
 const { correoListo, enviarCodigo } = require("./correo");
 const { crearExcel, leerExcel } = require("./excel");
-const { exportarRespaldo, restaurarRespaldo, nombreImagenPublica } = require("./respaldo");
+const { exportarRespaldo, restaurarRespaldo } = require("./respaldo");
 const { MAX_AGE, cabeceraCookie, crearSesion, leerSesion, borrarSesion, invalidarSesiones } = require("./sesion");
 const { leerResenasGoogle } = require("./resenas-google");
 
@@ -252,10 +252,8 @@ app.get("/api/artistas", wrap(async (req, res) => {
   res.json(await listarArtistas(req.query));
 }));
 
-function quitarFotoSubida(foto) {
-  if (String(foto || "").startsWith("uploads/")) {
-    fs.rmSync(path.join(dirUploads(), path.basename(foto)), { force: true });
-  }
+async function quitarFotoSubida(foto) {
+  await borrarImagen(foto);
 }
 
 app.post("/api/artistas", wrap(async (req, res) => {
@@ -272,13 +270,13 @@ app.put("/api/artistas/orden", wrap(async (req, res) => {
 app.put("/api/artistas/:id", wrap(async (req, res) => {
   if (!await exigeAdmin(req, res)) return;
   const resultado = await actualizarArtista(req.params.id, req.body || {}, guardarFoto);
-  quitarFotoSubida(resultado.fotoAnterior);
+  await quitarFotoSubida(resultado.fotoAnterior);
   res.json({ ok: true });
 }));
 
 app.delete("/api/artistas/:id", wrap(async (req, res) => {
   if (!await exigeAdmin(req, res)) return;
-  quitarFotoSubida(await borrarArtista(req.params.id));
+  await quitarFotoSubida(await borrarArtista(req.params.id));
   res.json({ ok: true });
 }));
 
@@ -455,13 +453,13 @@ app.post("/api/videos", wrap(async (req, res) => {
 app.put("/api/videos/:id", wrap(async (req, res) => {
   if (!await exigeAdmin(req, res)) return;
   const resultado = await actualizarVideo(req.params.id, req.body || {}, guardarFoto);
-  quitarFotoSubida(resultado.fotoAnterior);
+  await quitarFotoSubida(resultado.fotoAnterior);
   res.json({ ok: true, portada: resultado.portada });
 }));
 
 app.delete("/api/videos/:id", wrap(async (req, res) => {
   if (!await exigeAdmin(req, res)) return;
-  quitarFotoSubida(await borrarVideo(req.params.id));
+  await quitarFotoSubida(await borrarVideo(req.params.id));
   res.json({ ok: true });
 }));
 
@@ -498,13 +496,13 @@ app.put("/api/secciones/:id/fotos/:fotoId", wrap(async (req, res) => {
 
 app.delete("/api/secciones/:id/fotos/:fotoId", wrap(async (req, res) => {
   if (!await exigeAdmin(req, res)) return;
-  quitarFotoSubida(await borrarFotoSeccion(req.params.id, req.params.fotoId));
+  await quitarFotoSubida(await borrarFotoSeccion(req.params.id, req.params.fotoId));
   res.json({ ok: true });
 }));
 
 app.delete("/api/secciones/:id", wrap(async (req, res) => {
   if (!await exigeAdmin(req, res)) return;
-  (await borrarSeccion(req.params.id)).forEach(quitarFotoSubida);
+  for (const foto of await borrarSeccion(req.params.id)) await quitarFotoSubida(foto);
   res.json({ ok: true });
 }));
 
@@ -532,7 +530,7 @@ app.put("/api/textos", wrap(async (req, res) => {
 app.put("/api/hero", wrap(async (req, res) => {
   if (!await exigeAdmin(req, res)) return;
   const resultado = await guardarHeroFoto(req.body && req.body.foto, guardarFoto);
-  quitarFotoSubida(resultado.fotoAnterior);
+  await quitarFotoSubida(resultado.fotoAnterior);
   res.json({ ok: true, hero_foto: resultado.foto });
 }));
 
@@ -699,13 +697,13 @@ app.put("/api/estudio/orden", wrap(async (req, res) => {
 app.put("/api/estudio/:id", wrap(async (req, res) => {
   if (!await exigeAdmin(req, res)) return;
   const resultado = await actualizarEstudioFoto(req.params.id, req.body || {}, guardarFoto);
-  quitarFotoSubida(resultado.fotoAnterior);
+  await quitarFotoSubida(resultado.fotoAnterior);
   res.json({ ok: true });
 }));
 
 app.delete("/api/estudio/:id", wrap(async (req, res) => {
   if (!await exigeAdmin(req, res)) return;
-  quitarFotoSubida(await borrarEstudioFoto(req.params.id));
+  await quitarFotoSubida(await borrarEstudioFoto(req.params.id));
   res.json({ ok: true });
 }));
 
@@ -723,7 +721,7 @@ app.put("/api/trabajos/orden", wrap(async (req, res) => {
 app.put("/api/trabajos/:id", wrap(async (req, res) => {
   if (!await exigeAdmin(req, res)) return;
   const resultado = await actualizarTrabajo(req.params.id, req.body || {}, guardarFoto);
-  quitarFotoSubida(resultado.fotoAnterior);
+  await quitarFotoSubida(resultado.fotoAnterior);
   res.json({ ok: true });
 }));
 
@@ -731,7 +729,7 @@ app.delete("/api/trabajos/:id", wrap(async (req, res) => {
   if (!await exigeAdmin(req, res)) return;
   const foto = await borrarTrabajo(req.params.id);
   if (foto.startsWith("uploads/")) {
-    fs.rmSync(path.join(dirUploads(), path.basename(foto)), { force: true });
+    await borrarImagen(foto);
   }
   res.json({ ok: true });
 }));
@@ -898,22 +896,16 @@ if (fs.existsSync(path.join(cliente, "index.html"))) {
   });
 }
 
-app.use("/uploads", (req, res, next) => {
-  const partes = String(req.path || "").split("/").filter(Boolean);
-  if (req.path.includes("..") || partes.length !== 1 || !nombreImagenPublica(partes[0])) {
-    return res.status(404).end();
-  }
-  next();
-}, express.static(dirUploads(), {
-  etag: true,
-  lastModified: true,
-  maxAge: "7d",
-  setHeaders(res) {
-    res.setHeader("Cache-Control", "public, max-age=604800, immutable");
-    res.setHeader("Content-Security-Policy", "default-src 'none'");
-    res.setHeader("X-Content-Type-Options", "nosniff");
-  }
+app.get("/uploads/:nombre", wrap(async (req, res) => {
+  const imagen = await leerImagen(req.params.nombre);
+  if (!imagen) return res.status(404).end();
+  res.type(req.params.nombre);
+  res.setHeader("Cache-Control", "public, max-age=604800, immutable");
+  res.setHeader("Content-Security-Policy", "default-src 'none'");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.send(imagen);
 }));
+
 
 app.use(express.static(path.join(root, "preview", "web"), {
   index: "index.html",
